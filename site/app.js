@@ -58,6 +58,16 @@ async function getJSON(url, onProgress) {
   return JSON.parse(new TextDecoder().decode(buf));
 }
 
+const PLANES = new Map();
+async function loadPlane(id) {
+  if (!PLANES.has(id)) {
+    const d = await getJSON(data(`planes/${encodeURIComponent(id)}.json`));
+    d.src = new Map((d.sources ?? []).map((x) => [x.id, x]));
+    PLANES.set(id, d);
+  }
+  return PLANES.get(id);
+}
+
 async function loadSet(code) {
   if (SETS.has(code)) return SETS.get(code);
   const info = setInfo(code);
@@ -267,9 +277,11 @@ function drawCosmos(svg) {
 }
 
 // ---------------------------------------------------------------- plane page
-function plane(id) {
+async function plane(id) {
   const p = planeInfo(id);
   if (!p) return notFound();
+  const P = p.retelling ? await loadPlane(id).catch(() => null) : null;
+  const C = P?.retelling ? citer(P) : null;
   title(shortPlane(p.name));
   setAccent(p.color);
   const sets = p.sets.map(setInfo).filter(Boolean).sort((a, b) => a.released_at.localeCompare(b.released_at));
@@ -285,9 +297,10 @@ function plane(id) {
   <section class="band"><div class="wrap cols">
     <div class="article">
       <h2>${esc(T.thePlane)}</h2>
-      ${paras.map((t, k) => `<p${k === 0 ? ' class="drop"' : ''}>${esc(t)}</p>`).join('')}
+      ${C ? `${P.retelling.title ? `<p class="rt-title">${esc(P.retelling.title)}</p>` : ''}${rtNote()}${retellingHtml(P.retelling, C, P)}<div class="rt-end"></div><h3 class="srch">${esc(T.sources)}</h3>${C.list()}`
+        : paras.map((t, k) => `<p${k === 0 ? ' class="drop"' : ''}>${esc(t)}</p>`).join('')}
     </div>
-    <aside class="side"><h3>${esc(T.sources)}</h3><p class="note">${esc(T.planeSources)}${sets.map((s) => `<a href="#set-${esc(s.code)}">${esc(s.name)}</a>`).join(', ')}.</p>
+    <aside class="side">${C ? `<div class="inbrief"><h3>${esc(T.inBrief)}</h3>${paras.map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<h3>${esc(T.sources)}</h3><p class="note">${esc(T.planeSources)}${sets.map((s) => `<a href="#set-${esc(s.code)}">${esc(s.name)}</a>`).join(', ')}.</p>
     <p class="note">${esc(T.notRechecked)}</p></aside>
   </div></section>`;
   const X = T.exp;
@@ -308,7 +321,7 @@ function planePortrait(id) {
     if (!e?.card || !e.set || !hero || hero.dataset.plane !== id || hero.querySelector('.pfig')) return;
     const card = (LANG === 'it' && e.card_it) || e.card;
     const link = `<a href="${cardHash(`${esc(e.set)}-${esc(e.collector_number)}`)}">${esc(card)}</a>`;
-    hero.insertAdjacentHTML('beforeend', `<figure class="pfig" data-drop><img src="img/planes/${esc(e.image ?? `${id}.webp`)}" alt=""${e.width ? ` width="${+e.width}" height="${+e.height}"` : ''} decoding="async"><figcaption>${T.cutoutCredit(esc(e.artist ?? T.unknownArtist), link)}</figcaption></figure>`);
+    hero.insertAdjacentHTML('beforeend', `<figure class="pfig" data-drop><img src="img/planes/${esc(e.image ?? `${id}.webp`)}" alt=""${e.width ? ` width="${+e.width}" height="${+e.height}" style="--nh:${+e.height}"` : ''} decoding="async"><figcaption>${T.cutoutCredit(esc(e.artist ?? T.unknownArtist), link)}</figcaption></figure>`);
     const fig = hero.querySelector('.pfig'), img = fig.querySelector('img');
     if (img.complete) fig.classList.add('in'); else img.addEventListener('load', () => fig.classList.add('in'));
   });
@@ -908,7 +921,7 @@ async function route(top = true) {
     let m;
     if (!h || h === 'home') home();
     else if (h === 'about') await about();
-    else if ((m = h.match(/^plane-([a-z0-9-]+)$/))) plane(m[1]);
+    else if ((m = h.match(/^plane-([a-z0-9-]+)$/))) await plane(m[1]);
     else if ((m = h.match(/^set-([a-z0-9]+)(?:\/([a-z]+))?$/))) await setPage(m[1], m[2]);
     else if ((m = h.match(/^card-([a-z0-9]+)-([a-z0-9-]+)$/))) await cardPage(m[1], `${m[1]}-${m[2]}`);
     else notFound();

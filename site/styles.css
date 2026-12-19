@@ -185,19 +185,22 @@ a:hover>.ci,a:focus-visible>.ci{box-shadow:0 0 0 1px var(--gilt),0 8px 20px #000
 .pfig{position:absolute;margin:0;right:max(4vw,18px,calc((100% - 1240px) / 2 + 4vw));top:clamp(18px,3vw,36px);bottom:0;width:min(46%,600px);pointer-events:none}
 .pfig::before{content:"";position:absolute;left:50%;bottom:4%;width:min(96%,520px);aspect-ratio:1;translate:-50% 0;border-radius:50%;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--pc) 58%,transparent),color-mix(in srgb,var(--pc) 16%,transparent) 62%,transparent);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--gilt) 26%,transparent),0 0 0 26px transparent,0 0 0 27px color-mix(in srgb,var(--gilt) 12%,transparent)}
-.pfig img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
-  -webkit-mask-image:linear-gradient(to top,transparent,#000 15%);mask-image:linear-gradient(to top,transparent,#000 15%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gilt) 30%,transparent);outline:1px solid color-mix(in srgb,var(--gilt) 14%,transparent);outline-offset:22px}
+/* the image fills the figure's height, but is never enlarged much past its own size */
+.pfig{display:flex;align-items:flex-end}
+.pfig img{position:relative;display:block;width:100%;height:min(100%,calc(var(--nh,440) * 1.2px));object-fit:contain;object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(transparent,#000 5%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 5%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;
   filter:drop-shadow(0 16px 28px #000a);opacity:0;translate:0 12px;transition:opacity .8s ease-out,translate 1s ease-out}
 .pfig.in img{opacity:1;translate:0 0}
 .pfig figcaption{position:absolute;z-index:2;right:0;bottom:12px;max-width:100%;pointer-events:auto;font:italic 400 14px/1.35 var(--text);color:var(--soft);text-align:right;text-shadow:0 0 6px var(--vault),0 0 2px var(--vault)}
 .pfig figcaption a{color:var(--ink)}
 @media(max-width:700px){
   .phero:has(.pfig){padding-bottom:0}
-  .pfig{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:clamp(230px,68vw,320px);margin-top:10px;padding-inline:max(4vw,18px)}
-  .pfig::before{left:auto;right:0;translate:0 0;bottom:-14%;width:min(84vw,340px)}
+  .pfig{position:relative;right:auto;top:auto;bottom:auto;width:auto;height:clamp(270px,80vw,360px);margin-top:10px;padding:0 max(4vw,18px) 52px}
+  .pfig::before{left:auto;right:0;translate:0 0;bottom:6%;width:min(84vw,340px)}
   .pfig img{object-position:100% 100%}
-  .pfig figcaption{left:max(4vw,18px);right:auto;bottom:10px;max-width:52%;text-align:left}}
+  .pfig figcaption{left:max(4vw,18px);right:max(4vw,18px);bottom:12px;text-align:right}}
 
 /* ---------------------------------------------------------------- set hero and the codex rail */
 .shero{position:relative;overflow:hidden;--cw:clamp(140px,14vw,196px)}
@@ -442,3 +445,5 @@ mark.cref-self{background:color-mix(in srgb,var(--gilt) 22%,transparent);color:i
 .excerpt p.rt,.excerpt .rt-quote{margin-top:0}
 .more-link{font-style:italic}
 @media(max-width:600px){.rt-plates{width:74px;margin-left:14px;gap:8px}.rt-cap{display:none}.rt-quote blockquote{font-size:19px}}
+
+.article h3.srch{margin-top:2.4em;font-size:20px}
