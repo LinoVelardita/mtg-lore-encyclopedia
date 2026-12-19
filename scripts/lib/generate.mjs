@@ -225,6 +225,10 @@ export function narrate(card, links, ctx, lang = 'en', view = englishView(card))
   for (const l of by((l) => l.entity.startsWith('character:') && l.role !== 'depicts')) {
     if (depicted.some((d) => d.entity === l.entity)) continue;
     const ch = E(l.entity);
+    if (l.role === 'context') {
+      push('character', T.context(view.name, ch, T.ctxWhy(l, ch, set.name, entities)), 'inferred', [...set.sources, ...(ch.sources ?? [])], [l.entity, ...(l.via ? [l.via] : [])], T.contextBasis[l.viaKind]);
+      continue;
+    }
     if (ch.curated) {
       push('character', T.refCurated(l.role, ch), 'documented', [cardSrc, ...ch.sources], [l.entity]);
       if (l.role === 'named-after') push('interpretation', T.namedAfter(ch.name.split(/[ ,]/)[0]), 'inferred', [cardSrc], [l.entity], T.namedAfterBasis);
@@ -280,6 +284,64 @@ export function narrate(card, links, ctx, lang = 'en', view = englishView(card))
 }
 
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Story context. Every card is connected to the characters of its set: a card
+// with no character of its own is linked to one of the set's characters through
+// the strongest evidence available (an event of the set's story, a faction, a
+// place, its colour of magic) or, failing those, through the set's story itself.
+// These links are inferences, always marked as such and given with their basis.
+const COLOURS = ['W', 'U', 'B', 'R', 'G'];
+export function storyContext(cards, linksById, ctx) {
+  const { set, entities } = ctx;
+  const isChar = (l) => l.entity.startsWith('character:');
+  const linked = new Map(); // character → [{ c, l }] for the cards that show, name, quote or mention it
+  for (const c of cards) for (const l of linksById.get(c.id)) if (isChar(l)) { if (!linked.has(l.entity)) linked.set(l.entity, []); linked.get(l.entity).push({ c, l }); }
+  // The cast: the curated characters of the set's story that appear on its cards;
+  // without them, the legendary figures its cards depict most often.
+  let cast = Object.keys(set.characters ?? {}).map((id) => `character:${id}`).filter((id) => entities.has(id) && linked.has(id));
+  if (!cast.length) cast = [...linked.entries()].filter(([, a]) => a.some((x) => x.l.role === 'depicts')).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 8).map(([id]) => id);
+  if (!cast.length) return 0;
+  const info = new Map(cast.map((id) => {
+    const arr = linked.get(id);
+    const shown = arr.filter((x) => x.l.role === 'depicts').map((x) => x.c);
+    const colours = new Set((shown.length ? shown : arr.map((x) => x.c)).flatMap((c) => c.colors ?? []));
+    const factions = new Set((entities.get(id).affiliations ?? []).map((a) => `faction:${a}`));
+    for (const x of arr) if (x.l.role === 'depicts') for (const l of linksById.get(x.c.id)) if (l.entity.startsWith('faction:') && l.role === 'member') factions.add(l.entity);
+    const evs = (set.events ?? []).filter((e) => (e.characters ?? []).includes(id.slice(10)));
+    return [id, { colours, factions, events: new Set(evs.map((e) => `event:${e.id}`)), places: new Set(evs.flatMap((e) => (e.locations ?? []).map((l) => `location:${l}`))), weight: Math.log2(1 + arr.length) }];
+  }));
+  let added = 0;
+  for (const c of cards) {
+    const links = linksById.get(c.id);
+    // A card's own characters connect it to other cards only if they appear on them too.
+    const own = new Set(links.filter(isChar).map((l) => l.entity));
+    if ([...own].some((e) => linked.get(e).some((x) => x.c.id !== c.id))) continue;
+    const cols = (c.colors ?? []).filter((x) => COLOURS.includes(x));
+    const scored = cast.filter((id) => !own.has(id)).map((id) => {
+      const X = info.get(id);
+      let best = null;
+      const take = (score, via) => { if (!best || score > best.score) best = { score, via }; };
+      for (const l of links) {
+        if (X.events.has(l.entity)) take(3, { viaKind: 'event', via: l.entity });
+        if (X.factions.has(l.entity)) take(l.role === 'member-by-type' ? 1.5 : 2.5, { viaKind: 'faction', via: l.entity });
+        if (X.places.has(l.entity)) take(2, { viaKind: 'location', via: l.entity });
+      }
+      if (cols.length && X.colours.size) {
+        const shared = cols.filter((x) => X.colours.has(x));
+        if (shared.length) take(shared.length / cols.length, { viaKind: 'colour', colours: shared });
+      }
+      return best ? { id, score: best.score + 0.1 * X.weight, via: best.via } : null;
+    }).filter(Boolean).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    const picks = scored.slice(0, 1);
+    const second = scored.find((x, i) => i > 0 && x.via.viaKind !== 'colour' && x.score >= 1.5);
+    if (second) picks.push(second);
+    const fallback = [...cast].filter((id) => !own.has(id)).sort((p, q) => info.get(q).weight - info.get(p).weight)[0];
+    if (!picks.length && fallback) picks.push({ id: fallback, via: { viaKind: 'story' } });
+    for (const p of picks) { links.push({ entity: p.id, role: 'context', cls: 'inferred', how: `story context (${p.via.viaKind})`, ...p.via }); added++; }
+  }
+  return added;
+}
+
 const ROLE_W = { depicts: 1, quoted: 0.75, named: 0.7, 'named-after': 0.7, mentioned: 0.55, member: 0.5 };
 const KIND_W = { character: 1, event: 1, location: 0.8, faction: 0.55 };
 
@@ -289,7 +351,7 @@ export function relate(cards, linksById, ctx, max = 10, lang = 'en', nameOf = nu
   const { entities } = ctx;
   const byEntity = new Map();
   for (const c of cards) for (const l of linksById.get(c.id)) {
-    if (l.viaType) continue;
+    if (l.viaType || l.role === 'context') continue;
     if (!byEntity.has(l.entity)) byEntity.set(l.entity, []);
     byEntity.get(l.entity).push({ card: c, l });
   }
@@ -314,7 +376,7 @@ export function relate(cards, linksById, ctx, max = 10, lang = 'en', nameOf = nu
       cand.set(bId, x);
     };
     for (const la of linksById.get(a.id)) {
-      if (la.viaType) continue;
+      if (la.viaType || la.role === 'context') continue;
       const kind = la.entity.split(':')[0];
       const ent = entities.get(la.entity);
       for (const { card: b, l: lb } of byEntity.get(la.entity) ?? []) {
@@ -345,6 +407,16 @@ export function relate(cards, linksById, ctx, max = 10, lang = 'en', nameOf = nu
           offer(bId, s, { type: 'character_relationship', label: `${T.relShort[r.type] ?? T.related}: ${other.shortName ?? other.name}`, explanation: T.relExpl(ch, nm(bId), other, r), cls: 'documented', entity: eb, sources: ch.sources });
         }
       }
+    }
+    // Story context: up to four cards that show the character this card is linked to.
+    for (const la of linksById.get(a.id)) {
+      if (la.role !== 'context') continue;
+      const X = entities.get(la.entity);
+      const why = T.ctxWhy(la, X, ctx.set.name, entities);
+      const RW = { depicts: 0, 'named-after': 1, quoted: 2, named: 3 };
+      const shown = (byEntity.get(la.entity) ?? []).filter(({ l }) => l.role in RW)
+        .sort((p, q) => RW[p.l.role] - RW[q.l.role] || RAR[q.card.rarity] - RAR[p.card.rarity] || cmpCN(p.card, q.card)).slice(0, 4);
+      shown.forEach(({ card: b, l: lb }, k) => offer(b.id, 0.06 - k * 0.002, { type: 'story_context', label: T.ctxLabel(X), explanation: T.ctxExpl(why, nm(b.id), T.phrase(lb.role, X, lb.watermark)), cls: 'inferred', entity: la.entity, sources: [...ctx.set.sources, ...(X.sources ?? [])] }));
     }
     const ranked = [...cand.entries()].map(([bId, x]) => {
       x.reasons.sort((p, q) => q.score - p.score);

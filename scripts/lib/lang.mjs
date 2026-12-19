@@ -29,6 +29,8 @@ export const stripArticle = (n) => {
   return n;
 };
 
+const COLOUR_EN = { W: 'white', U: 'blue', B: 'black', R: 'red', G: 'green' };
+const COLOUR_IT = { W: 'bianca', U: 'blu', B: 'nera', R: 'rossa', G: 'verde' };
 const RELATION_LABEL_EN = { ally: 'ally of', enemy: 'opposed to', family: 'family of', mentor: 'mentor or student of', creator: 'creator or creation of', rival: 'rival of', bond: 'closely bound to' };
 
 export const TEXT = {
@@ -98,6 +100,24 @@ export const TEXT = {
     relShort: { ally: 'Allies', enemy: 'Enemies', family: 'Family', mentor: 'Mentorship', creator: 'Creator', rival: 'Rivals', bond: 'Bond' },
     related: 'Related',
     relExpl: (ch, bName, other, r) => `This card depicts ${ch.name}; ${q(bName)} depicts ${other.name}. ${ch.name} is ${RELATION_LABEL_EN[r.type] ?? 'related to'} ${other.name}${r.note ? ` (${r.note})` : ''}.`,
+    // Story context: a card linked to one of its set's characters by inference (see storyContext).
+    ctxWhy: (v, X, setName, E) => ({
+      event: () => `it belongs to the event ${q(E.get(v.via).name)}, in which ${X.name} takes part`,
+      faction: () => `it belongs to ${E.get(v.via).name}, the faction of ${X.name}`,
+      location: () => `it shows or names ${E.get(v.via).name}, where ${X.name} acts in this story`,
+      colour: () => `it shares the ${listJoinEn(v.colours.map((c) => COLOUR_EN[c]))} magic that ${X.name} wields in ${setName}`,
+      story: () => `it is part of the story of ${setName}, in which ${X.name} has a central role`,
+    }[v.viaKind]()),
+    context: (name, X, why) => `In the story of its set, ${q(name)} is connected to ${X.name}${X.summary ? `, ${X.summary}` : ''}: ${why}.`,
+    contextBasis: {
+      event: 'The card is tied to this event of the set\u2019s story, and the character takes part in it.',
+      faction: 'The card belongs to the character\u2019s faction (by watermark, name or creature type).',
+      location: 'The card shows or names a place where the character acts in this set.',
+      colour: 'The card\u2019s colour of magic matches the character\u2019s in this set: a link the encyclopedia proposes, not one stated by an official source.',
+      story: 'Every card of the set belongs to its story; with no closer evidence, the encyclopedia links it to one of its central characters.',
+    },
+    ctxLabel: (X) => `Story context: ${X.shortName ?? X.name}`,
+    ctxExpl: (why, bName, pb) => `This card is connected to the character because ${why}; ${q(bName)} ${pb}.`,
     spotlightEvent: (setName) => ({ name: `${setName} Story Spotlight sequence`, text: 'Story Spotlight cards illustrate key moments of the set\u2019s official story.' }),
     stubHeadline: 'Story not yet documented in this encyclopedia.',
   },
@@ -175,6 +195,23 @@ export const TEXT = {
     relShort: { ally: 'Alleati', enemy: 'Nemici', family: 'Famiglia', mentor: 'Maestro e allievo', creator: 'Creatore', rival: 'Rivali', bond: 'Legame' },
     related: 'Collegati',
     relExpl: (ch, bName, other, r) => `Questa carta raffigura ${ch.name}; ${q(bName)} raffigura ${other.name}. ${ch.name} e ${other.name}: ${TEXT.it.relNoun[r.type] ?? 'legame'}${r.note ? ` (${r.note})` : ''}.`,
+    ctxWhy: (v, X, setName, E) => ({
+      event: () => `appartiene all\u2019evento ${q(E.get(v.via).name)}, a cui partecipa ${X.name}`,
+      faction: () => `appartiene ${prep('a', E.get(v.via).ref ?? E.get(v.via).name)}, la fazione di ${X.name}`,
+      location: () => `mostra o nomina ${E.get(v.via).ref ?? E.get(v.via).name}, dove ${X.name} agisce in questa storia`,
+      colour: () => `condivide la magia ${listJoinIt(v.colours.map((c) => COLOUR_IT[c]))} che ${X.name} usa in ${setName}`,
+      story: () => `fa parte della storia di ${setName}, in cui ${X.name} ha un ruolo centrale`,
+    }[v.viaKind]()),
+    context: (name, X, why) => `Nella storia del suo set, ${q(name)} si collega a ${X.name}${X.summary ? `, ${X.summary}` : ''}: ${why}.`,
+    contextBasis: {
+      event: 'La carta è legata a questo evento della storia del set, a cui il personaggio partecipa.',
+      faction: 'La carta appartiene alla fazione del personaggio (per simbolo, nome o tipo di creatura).',
+      location: 'La carta mostra o nomina un luogo in cui il personaggio agisce in questo set.',
+      colour: 'Il colore di magia della carta coincide con quello del personaggio in questo set: un legame proposto dall\u2019enciclopedia, non dichiarato da una fonte ufficiale.',
+      story: 'Ogni carta del set fa parte della sua storia; in mancanza di indizi più precisi, l\u2019enciclopedia la collega a uno dei personaggi centrali.',
+    },
+    ctxLabel: (X) => `Contesto narrativo: ${X.shortName ?? X.name}`,
+    ctxExpl: (why, bName, pb) => `Questa carta si collega al personaggio perché ${why}; ${q(bName)} ${pb}.`,
     spotlightEvent: (setName) => ({ name: `Sequenza Story Spotlight di ${setName}`, text: 'Le carte Story Spotlight illustrano momenti chiave della storia ufficiale del set.' }),
     stubHeadline: 'Storia non ancora documentata in questa enciclopedia.',
   },

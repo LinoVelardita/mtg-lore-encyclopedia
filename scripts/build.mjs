@@ -12,7 +12,8 @@ import { characters } from '../kb/characters.mjs';
 import { factions } from '../kb/factions.mjs';
 import { locations } from '../kb/locations.mjs';
 import { staticSources, storySource, cardSource } from '../kb/sources.mjs';
-import { linkCard, narrate, relate, parseType, autoBase, slug, cmpCN, englishView, cap } from './lib/generate.mjs';
+import { loadRetellings, resolveRetelling, normName } from './lib/retellings.mjs';
+import { linkCard, storyContext, narrate, relate, parseType, autoBase, slug, cmpCN, englishView, cap } from './lib/generate.mjs';
 import { TEXT, stripArticle } from './lib/lang.mjs';
 import itPlanes from '../kb/it/planes.mjs';
 import itCharacters from '../kb/it/characters.mjs';
@@ -190,6 +191,32 @@ async function main() {
   };
 
   const report = { generated_at: NOW, sets: [], errors: [], warnings: [] };
+
+  // Retellings, and every card's id and name by set, for the card references in them.
+  const RT = await loadRetellings();
+  const cardIndex = new Map();
+  for (const inv of invs) {
+    const m = new Map();
+    const itBy = new Map((itInvs.get(inv.set.code)?.cards ?? []).map((c) => [c.collector_number, c]));
+    const used = new Set();
+    for (const c of selectEntries(inv).entries) {
+      let id = `${inv.set.code}-${slug(c.collector_number) || 'x'}`;
+      while (used.has(id)) id += 'b';
+      used.add(id);
+      const itc = itBy.get(c.collector_number);
+      const rec = { id, en: c.name, it: itc?.printed_name ?? (c.faces?.length ? c.faces.map((f, i) => itc?.faces?.[i]?.printed_name ?? f.name).join(' // ') : c.name), img: { en: c.image ?? c.faces?.[0]?.image ?? null, it: itc?.image ?? itc?.faces?.[0]?.image ?? c.image ?? c.faces?.[0]?.image ?? null } };
+      for (const n of [c.name, ...(c.faces ?? []).map((f) => f.name)]) if (!m.has(normName(n))) m.set(normName(n), rec);
+    }
+    cardIndex.set(inv.set.code, m);
+  }
+  const cardOfLang = (lang) => (code, name) => { const r = cardIndex.get(code)?.get(normName(name)); return r ? { id: r.id, name: r[lang], image: r.img[lang] } : null; };
+  const retelling = (lang, kind, id, code) => {
+    const doc = RT[lang][kind].get(id);
+    if (!doc) return null;
+    const r = resolveRetelling(doc, code, cardOfLang(lang), (m) => report.warnings.push(`retelling ${lang}/${kind}/${id}: ${m}`));
+    for (const s of r.cited) if (!sourceById.has(s)) report.errors.push(`retelling ${lang}/${kind}/${id}: unknown source ${s}`);
+    return r;
+  };
   const out = Object.fromEntries(LANGS.map((l) => [l, { sets: [], search: [] }]));
   const planeSets = new Map();
   await rm('dist', { recursive: true, force: true });
@@ -299,6 +326,8 @@ async function main() {
     const ctxIt = { ...ctx, set: setIt, entities: entitiesIt, planeById: planeByIdIt, planesOf: planesOfL(planeByIdIt) };
     const CTX = { en: ctx, it: ctxIt };
     const linksById = new Map(cards.map((c) => [c.id, linkCard(c, ctx)]));
+    // Every card is connected to its set's characters (inferred where nothing closer exists).
+    storyContext(cards, linksById, ctx);
     const views = { en: new Map(cards.map((c) => [c.id, englishView(c)])), it: new Map(cards.map((c) => [c.id, italianView(c, itOf(c))])) };
     const related = { en: relate(cards, linksById, ctx), it: relate(cards, linksById, ctxIt, 10, 'it', (id) => views.it.get(id).name) };
 
@@ -367,9 +396,9 @@ async function main() {
     if (outCards.en.some((c) => c.story_spotlight)) refIds.add(`event:${code}-story-spotlight`);
     for (const id of [...refIds]) if (id.startsWith('character:') && charById.has(id.slice(10))) for (const r of charById.get(id.slice(10)).relations ?? []) refIds.add(`character:${r.to}`);
     for (const id of [...refIds]) if (id.startsWith('character:') && charById.has(id.slice(10))) for (const a of charById.get(id.slice(10)).affiliations ?? []) refIds.add(`faction:${a}`);
-    const appearances = (eid) => outCards.en.filter((c) => c.entities.some((e) => e.id === eid)).map((c) => c.id);
+    const appearances = (eid) => outCards.en.filter((c) => c.entities.some((e) => e.id === eid && e.role !== 'context')).map((c) => c.id);
 
-    const setHash = hash({ set, it: kIt ?? null, n: outCards.en.length });
+    const setHash = hash({ set, it: kIt ?? null, n: outCards.en.length, rt: LANGS.map((l) => RT[l].sets.get(code) ?? null) });
     const srec = ledger.records[`set:${code}`] ?? { published: TODAY, revision: 0, history: [] };
     if (srec.hash !== setHash) { srec.revision += 1; srec.updated = TODAY; srec.hash = setHash; srec.history = [...(srec.history ?? []), { revision: srec.revision, date: TODAY, hash: setHash }].slice(-20); }
     ledger.records[`set:${code}`] = srec;
@@ -377,7 +406,8 @@ async function main() {
     for (const lang of LANGS) {
       const E = CTX[lang].entities; const SL = S[lang];
       const pick = (kind) => [...refIds].filter((id) => id.startsWith(`${kind}:`) && E.has(id)).map((id) => E.get(id));
-      const charsOut = pick('character').map((e) => ({ id: e.id, name: e.name, curated: e.curated, aliases: e.aliases ?? [], summary: e.summary ?? null, biography: e.bio ?? null, plane: e.plane ? `plane:${e.plane}` : null, kind: e.subkind ?? null, affiliations: (e.affiliations ?? []).map((a) => `faction:${a}`), relations: (e.relations ?? []).map((r) => ({ to: `character:${r.to}`, type: r.type, note: r.note ?? null })), role_in_set: SL.characters[e.id.slice(10)] ?? null, card_names: e.cardNames ?? undefined, appearances_in_set: appearances(e.id), sources: e.sources ?? [] }));
+      const charsOut = pick('character').map((e) => ({ id: e.id, name: e.name, curated: e.curated, aliases: e.aliases ?? [], summary: e.summary ?? null, biography: e.bio ?? null, plane: e.plane ? `plane:${e.plane}` : null, kind: e.subkind ?? null, affiliations: (e.affiliations ?? []).map((a) => `faction:${a}`), relations: (e.relations ?? []).map((r) => ({ to: `character:${r.to}`, type: r.type, note: r.note ?? null })), role_in_set: SL.characters[e.id.slice(10)] ?? null, card_names: e.cardNames ?? undefined, appearances_in_set: appearances(e.id), sources: e.sources ?? [], retelling: e.curated ? retelling(lang, 'characters', e.id.slice(10), null) : null }));
+      const setRetelling = retelling(lang, 'sets', code, code);
       const factionsOut = pick('faction').map((e) => ({ id: e.id, name: e.name, kind: e.subkind ?? null, plane: e.plane ? `plane:${e.plane}` : null, description: e.description, watermarks: e.match.watermarks ?? [], role_in_set: SL.factions[e.id.slice(8)] ?? null, appearances_in_set: appearances(e.id), sources: e.sources }));
       const locationsOut = pick('location').map((e) => ({ id: e.id, name: e.name, plane: `plane:${e.plane}`, description: e.description, appearances_in_set: appearances(e.id), sources: e.sources }));
       const eventsOut = SL.events.map((ev, i) => ({ id: `event:${ev.id}`, name: ev.name, order: i + 1, description: ev.text, characters: (ev.characters ?? []).map((x) => `character:${x}`), locations: (ev.locations ?? []).map((x) => `location:${x}`), cards: [...new Set((ev.cards ?? []).map((n) => cardByName.get(n)).filter(Boolean))], sources: ev.sources ?? set.sources }));
@@ -390,7 +420,7 @@ async function main() {
         ...eventsOut.flatMap((e) => [...e.characters.map((c) => ({ from: c, to: e.id, type: 'participates_in', explanation: null, classification: 'documented', sources: e.sources })), ...e.locations.map((l) => ({ from: e.id, to: l, type: 'occurs_at', explanation: null, classification: 'documented', sources: e.sources }))]),
         ...locationsOut.map((l) => ({ from: l.id, to: l.plane, type: 'located_on', explanation: null, classification: 'documented', sources: l.sources })),
       ];
-      const allSourceIds = new Set([...set.sources, ...planesOut.flatMap((p) => p.sources), ...charsOut.flatMap((c) => c.sources), ...factionsOut.flatMap((f) => f.sources), ...locationsOut.flatMap((l) => l.sources), ...eventsOut.flatMap((e) => e.sources), ...outCards[lang].flatMap((c) => c.narrative.claims.flatMap((x) => x.sources))]);
+      const allSourceIds = new Set([...(setRetelling?.cited ?? []), ...charsOut.flatMap((c) => c.retelling?.cited ?? []), ...set.sources, ...planesOut.flatMap((p) => p.sources), ...charsOut.flatMap((c) => c.sources), ...factionsOut.flatMap((f) => f.sources), ...locationsOut.flatMap((l) => l.sources), ...eventsOut.flatMap((e) => e.sources), ...outCards[lang].flatMap((c) => c.narrative.claims.flatMap((x) => x.sources))]);
       const sourcesOut = [...allSourceIds].filter((s) => !s.startsWith('card-')).map((s) => (sourceById.has(s) ? localizeSource({ id: s, ...sourceById.get(s) }, lang, setNameOf) : (lang === 'en' && report.errors.push(`${code}: unknown source ${s}`), null))).filter(Boolean);
 
       const exportDoc = {
@@ -399,7 +429,7 @@ async function main() {
           id: `set:${code}`, code, name: set.name, released_at: set.released_at, set_type: set.set_type, kind: set.kind,
           planes: set.planes.map((p) => `plane:${p}`), status: set.status, headline: SL.headline,
           overview: SL.overview.map((text, i) => ({ id: `set:${code}#${i + 1}`, text, classification: set.status === 'stub' ? 'undocumented' : 'documented', sources: set.sources })),
-          setting: SL.setting, card_count: outCards[lang].length, printed_size: set.printed_size, entries_assessed: assessed,
+          setting: SL.setting, retelling: setRetelling, card_count: outCards[lang].length, printed_size: set.printed_size, entries_assessed: assessed,
           characters: Object.entries(SL.characters).map(([id, role]) => ({ id: `character:${id}`, role })),
           factions: Object.entries(SL.factions).map(([id, role]) => ({ id: `faction:${id}`, role })),
           locations: set.locations.map((id) => `location:${id}`), events: eventsOut.map((e) => e.id), sources: set.sources,
@@ -454,6 +484,15 @@ async function main() {
       sets: [...out[lang].sets].reverse(),
       totals: { sets: out[lang].sets.length, cards: out[lang].search.length },
     };
+    // Plane retellings, loaded by the plane pages.
+    await mkdir(`dist/data/${lang}/planes`, { recursive: true });
+    for (const p of index.planes) {
+      const r = retelling(lang, 'planes', p.id, null);
+      p.retelling = !!r;
+      if (!r) continue;
+      const sources = r.cited.filter((s) => sourceById.has(s)).map((s) => localizeSource({ id: s, ...sourceById.get(s) }, lang, setNameOf));
+      await writeFile(`dist/data/${lang}/planes/${p.id}.json`, JSON.stringify({ id: `plane:${p.id}`, language: lang, retelling: r, sources }));
+    }
     await writeFile(`dist/data/${lang}/index.json`, JSON.stringify(index));
     await writeFile(`dist/data/${lang}/search.json`, JSON.stringify({ cards: out[lang].search }));
   }
