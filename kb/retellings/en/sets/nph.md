@@ -23,9 +23,11 @@ Jin-Gitaxias, the Core Augur, ruled the Progress Engine and called perfection a 
 
 Urabrask the Hidden was the strangest of the five. Among the forges of his Quiet Furnace, red mana still kindled sparks of individualism, passion and freedom [[Priest of Urabrask]]. When the Mirran resistance came into his domain, his followers looked to him for guidance, and his answer stunned the other Phyrexians: let them be [[Urabrask the Hidden]]. [@story-nph]
 
+The praetors watched one another as closely as they watched the Mirrans. The sectives of Jin-Gitaxias kept Urabrask under a surveillance he could suspect but not stop, and Glissa, the compleated elf, wanted Sheoldred's spies swept from the sky. Tezzeret was still on the plane as well. He tolerated the Phyrexians, he said, only because the dragon he served required it, though he confessed a certain admiration for some of their innovations. [@story-nph]
+
 ## The Hope Underground
 
-The Mirrans who escaped compleation kept fighting as best they could. Koth noticed that the mountains lent him their fire far too easily now, and he knew what that meant: they too had been corrupted [[Geosurge]]. Among the survivors was Melira, a Sylvok whom her own people had once treated as a pariah. Phyresis could not take hold in her, and the outcast became the greatest hope that Mirrodin still had [[Melira, Sylvok Outcast]]. Elspeth Tirel kept a journal, and in it she wrote of a strange artifact the partisans had dug up, whose origin no one knew but which gave them hope of a life beyond [[Unwinding Clock]]. [@story-nph, @novel-quest-for-karn, @story-one]
+The Mirrans who escaped compleation kept fighting as best they could, under a rule one of their leaders put plainly: for the people to survive, every clash now had to end in retreat. Koth noticed that the mountains lent him their fire far too easily now, and he knew what that meant: they too had been corrupted [[Geosurge]]. Among the survivors was Melira, a Sylvok whom her own people had once treated as a pariah. Phyresis could not take hold in her, and the outcast became the greatest hope that Mirrodin still had [[Melira, Sylvok Outcast]]. Elspeth Tirel kept a journal, and in it she wrote of a strange artifact the partisans had dug up, whose origin no one knew but which gave them hope of a life beyond [[Unwinding Clock]]. [@story-nph, @novel-quest-for-karn, @story-one]
 
 ## The Price of a Spark
 
