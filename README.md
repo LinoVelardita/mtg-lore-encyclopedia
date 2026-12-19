@@ -60,6 +60,25 @@ npm run serve       # http://localhost:8080
    cards from the same set, well-formed entity ids. Errors fail the build; the
    report is published as `data/validation.json`.
 
+## Publishing on GitHub Pages
+
+The built site lives on the `gh-pages` branch (the contents of `dist/` plus an empty
+`.nojekyll`). To enable it once: Settings → Pages → Build and deployment → Source:
+"Deploy from a branch", branch `gh-pages`, folder `/ (root)`. To update it, rebuild
+and replace the branch contents with the new `dist/`:
+
+```
+npm run build
+git worktree add ../mle-pages gh-pages
+cp -a dist/. ../mle-pages/ && touch ../mle-pages/.nojekyll
+git -C ../mle-pages add -A && git -C ../mle-pages commit -m "Update the site"
+git -C ../mle-pages push
+git worktree remove ../mle-pages
+```
+
+Card images are loaded from Scryfall at view time, so the branch holds only the
+page and its JSON data.
+
 ## Evidence model
 
 Each statement is a claim with an id, a topic, its sources and a class:
