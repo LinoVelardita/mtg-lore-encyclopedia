@@ -1,0 +1,17 @@
+{
+  "name": "mtg-lore-encyclopedia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Magic: The Gathering Lore Encyclopedia \u2014 MVP public web platform and structured lore repository (sets released from 2010 onward).",
+  "type": "module",
+  "scripts": {
+    "setup:mcp": "git clone --depth 1 https://github.com/bmurdock/scryfall-mcp vendor/scryfall-mcp 2>/dev/null; cd vendor/scryfall-mcp && npm install --no-audit --no-fund --replace-registry-host=always && npx tsc && git checkout -- package-lock.json",
+    "fetch": "node scripts/fetch-inventory.mjs",
+    "fetch:it": "node scripts/fetch-italian.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

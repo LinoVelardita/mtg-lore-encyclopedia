@@ -1,0 +1,6 @@
+# built site: deployed to the gh-pages branch
+dist/
+# Scryfall MCP server: npm run setup:mcp
+vendor/
+node_modules/
+.DS_Store

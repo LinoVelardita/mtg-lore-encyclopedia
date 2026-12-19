@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MTG lore encyclopedia</title>
+<meta name="claude:search" content="An unofficial encyclopedia of Magic: The Gathering story lore for every premier set released since 2010, in English and Italian, with the real card images from Scryfall. Browse planes, sets and individual cards; each card has a narrative entry that marks documented, inferred and undocumented content, lists its sources and draws a graph of story-related cards from the same set. Opens on a dark starry map of the planes of the Multiverse; reads like a fan wiki or reference atlas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="MTG lore encyclopedia, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#b9a8ff" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="#f3effa"/><circle cx="26" cy="10" r="2.4" fill="#ff7d8c"/><circle cx="7" cy="22" r="2" fill="#4fd1c5"/><circle cx="23" cy="25" r="1.6" fill="#f2c14e"/></svg>
+      <span class="brand-name">MTG lore encyclopedia</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#home" data-nav="home">Sets</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+    <div class="langs" id="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" lang="it" aria-pressed="false">IT</button>
+    </div>
+    <form class="search" role="search" id="searchform">
+      <label for="q" class="vh" style="position:absolute;left:-9999px">Search planes, sets and cards</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search planes, sets, cards" aria-controls="results" aria-expanded="false">
+      <div class="results" id="results" role="listbox"></div>
+    </form>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="loading"><p>Opening the encyclopedia&hellip;</p></div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="fcp" lang="en">MTG lore encyclopedia is unofficial Fan Content permitted under the Fan Content Policy. Not approved or endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy; Wizards of the Coast LLC.</p>
+    <p id="fcp-tr"></p>
+    <p><span id="footer-data">Card data and images are provided by <a href="https://scryfall.com">Scryfall</a> and shown unaltered, with their original artist credit and copyright line. Story entries are written for this site and cite the official publications they rely on.</span> <span id="builtline"></span></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

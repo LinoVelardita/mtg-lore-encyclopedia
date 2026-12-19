@@ -1,0 +1,718 @@
+{
+ "fetched_at": "2026-12-18T18:33:38.829Z",
+ "via": "scryfall-mcp search_sets",
+ "all": [
+  {
+   "name": "Foundations",
+   "code": "fdn",
+   "set_type": "core",
+   "released_at": "2024-11-15",
+   "card_count": 771,
+   "digital": false
+  },
+  {
+   "name": "Core Set 2021",
+   "code": "m21",
+   "set_type": "core",
+   "released_at": "2020-07-03",
+   "card_count": 397,
+   "digital": false
+  },
+  {
+   "name": "Core Set 2020",
+   "code": "m20",
+   "set_type": "core",
+   "released_at": "2019-07-12",
+   "card_count": 345,
+   "digital": false
+  },
+  {
+   "name": "Core Set 2019",
+   "code": "m19",
+   "set_type": "core",
+   "released_at": "2018-07-13",
+   "card_count": 314,
+   "digital": false
+  },
+  {
+   "name": "Magic Origins",
+   "code": "ori",
+   "set_type": "core",
+   "released_at": "2015-07-17",
+   "card_count": 288,
+   "digital": false
+  },
+  {
+   "name": "Magic 2015",
+   "code": "m15",
+   "set_type": "core",
+   "released_at": "2014-07-18",
+   "card_count": 284,
+   "digital": false
+  },
+  {
+   "name": "Magic 2014",
+   "code": "m14",
+   "set_type": "core",
+   "released_at": "2013-07-19",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Magic 2013",
+   "code": "m13",
+   "set_type": "core",
+   "released_at": "2012-07-13",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Magic 2012",
+   "code": "m12",
+   "set_type": "core",
+   "released_at": "2011-07-15",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Magic 2011",
+   "code": "m11",
+   "set_type": "core",
+   "released_at": "2010-07-16",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Marvel: Darkhold Destiny",
+   "code": "mdd",
+   "set_type": "expansion",
+   "released_at": "2027-04-09",
+   "card_count": 12,
+   "digital": false
+  },
+  {
+   "name": "Nauctis: The Sunken Realm",
+   "code": "nau",
+   "set_type": "expansion",
+   "released_at": "2027-02-05",
+   "card_count": 24,
+   "digital": false
+  },
+  {
+   "name": "Star Trek",
+   "code": "trk",
+   "set_type": "expansion",
+   "released_at": "2026-11-13",
+   "card_count": 587,
+   "digital": false
+  },
+  {
+   "name": "Reality Fracture",
+   "code": "fra",
+   "set_type": "expansion",
+   "released_at": "2026-10-02",
+   "card_count": 462,
+   "digital": false
+  },
+  {
+   "name": "The Hobbit",
+   "code": "hob",
+   "set_type": "expansion",
+   "released_at": "2026-08-14",
+   "card_count": 321,
+   "digital": false
+  },
+  {
+   "name": "Marvel Super Heroes",
+   "code": "msh",
+   "set_type": "expansion",
+   "released_at": "2026-06-26",
+   "card_count": 453,
+   "digital": false
+  },
+  {
+   "name": "Secrets of Strixhaven",
+   "code": "sos",
+   "set_type": "expansion",
+   "released_at": "2026-04-24",
+   "card_count": 368,
+   "digital": false
+  },
+  {
+   "name": "Teenage Mutant Ninja Turtles",
+   "code": "tmt",
+   "set_type": "expansion",
+   "released_at": "2026-03-06",
+   "card_count": 320,
+   "digital": false
+  },
+  {
+   "name": "Lorwyn Eclipsed",
+   "code": "ecl",
+   "set_type": "expansion",
+   "released_at": "2026-01-23",
+   "card_count": 408,
+   "digital": false
+  },
+  {
+   "name": "Avatar: The Last Airbender",
+   "code": "tla",
+   "set_type": "expansion",
+   "released_at": "2025-11-21",
+   "card_count": 394,
+   "digital": false
+  },
+  {
+   "name": "Marvel's Spider-Man",
+   "code": "spm",
+   "set_type": "expansion",
+   "released_at": "2025-09-26",
+   "card_count": 286,
+   "digital": false
+  },
+  {
+   "name": "Through the Omenpaths",
+   "code": "om1",
+   "set_type": "expansion",
+   "released_at": "2025-09-23",
+   "card_count": 189,
+   "digital": true
+  },
+  {
+   "name": "Edge of Eternities",
+   "code": "eoe",
+   "set_type": "expansion",
+   "released_at": "2025-08-01",
+   "card_count": 400,
+   "digital": false
+  },
+  {
+   "name": "Final Fantasy",
+   "code": "fin",
+   "set_type": "expansion",
+   "released_at": "2025-06-13",
+   "card_count": 598,
+   "digital": false
+  },
+  {
+   "name": "Tarkir: Dragonstorm",
+   "code": "tdm",
+   "set_type": "expansion",
+   "released_at": "2025-04-11",
+   "card_count": 426,
+   "digital": false
+  },
+  {
+   "name": "Aetherdrift",
+   "code": "dft",
+   "set_type": "expansion",
+   "released_at": "2025-02-14",
+   "card_count": 553,
+   "digital": false
+  },
+  {
+   "name": "Duskmourn: House of Horror",
+   "code": "dsk",
+   "set_type": "expansion",
+   "released_at": "2024-09-27",
+   "card_count": 417,
+   "digital": false
+  },
+  {
+   "name": "Bloomburrow",
+   "code": "blb",
+   "set_type": "expansion",
+   "released_at": "2024-08-02",
+   "card_count": 397,
+   "digital": false
+  },
+  {
+   "name": "The Big Score",
+   "code": "big",
+   "set_type": "expansion",
+   "released_at": "2024-04-19",
+   "card_count": 95,
+   "digital": false
+  },
+  {
+   "name": "Outlaws of Thunder Junction",
+   "code": "otj",
+   "set_type": "expansion",
+   "released_at": "2024-04-19",
+   "card_count": 374,
+   "digital": false
+  },
+  {
+   "name": "Murders at Karlov Manor",
+   "code": "mkm",
+   "set_type": "expansion",
+   "released_at": "2024-02-09",
+   "card_count": 451,
+   "digital": false
+  },
+  {
+   "name": "The Lost Caverns of Ixalan",
+   "code": "lci",
+   "set_type": "expansion",
+   "released_at": "2023-11-17",
+   "card_count": 415,
+   "digital": false
+  },
+  {
+   "name": "Wilds of Eldraine",
+   "code": "woe",
+   "set_type": "expansion",
+   "released_at": "2023-09-08",
+   "card_count": 381,
+   "digital": false
+  },
+  {
+   "name": "March of the Machine: The Aftermath",
+   "code": "mat",
+   "set_type": "expansion",
+   "released_at": "2023-05-12",
+   "card_count": 230,
+   "digital": false
+  },
+  {
+   "name": "March of the Machine",
+   "code": "mom",
+   "set_type": "expansion",
+   "released_at": "2023-04-21",
+   "card_count": 387,
+   "digital": false
+  },
+  {
+   "name": "Phyrexia: All Will Be One",
+   "code": "one",
+   "set_type": "expansion",
+   "released_at": "2023-02-10",
+   "card_count": 479,
+   "digital": false
+  },
+  {
+   "name": "The Brothers' War",
+   "code": "bro",
+   "set_type": "expansion",
+   "released_at": "2022-11-18",
+   "card_count": 387,
+   "digital": false
+  },
+  {
+   "name": "Dominaria United",
+   "code": "dmu",
+   "set_type": "expansion",
+   "released_at": "2022-09-09",
+   "card_count": 436,
+   "digital": false
+  },
+  {
+   "name": "Streets of New Capenna",
+   "code": "snc",
+   "set_type": "expansion",
+   "released_at": "2022-04-29",
+   "card_count": 469,
+   "digital": false
+  },
+  {
+   "name": "Kamigawa: Neon Dynasty",
+   "code": "neo",
+   "set_type": "expansion",
+   "released_at": "2022-02-18",
+   "card_count": 515,
+   "digital": false
+  },
+  {
+   "name": "Innistrad: Crimson Vow",
+   "code": "vow",
+   "set_type": "expansion",
+   "released_at": "2021-11-19",
+   "card_count": 412,
+   "digital": false
+  },
+  {
+   "name": "Innistrad: Midnight Hunt",
+   "code": "mid",
+   "set_type": "expansion",
+   "released_at": "2021-09-24",
+   "card_count": 392,
+   "digital": false
+  },
+  {
+   "name": "Adventures in the Forgotten Realms",
+   "code": "afr",
+   "set_type": "expansion",
+   "released_at": "2021-07-23",
+   "card_count": 402,
+   "digital": false
+  },
+  {
+   "name": "Strixhaven: School of Mages",
+   "code": "stx",
+   "set_type": "expansion",
+   "released_at": "2021-04-23",
+   "card_count": 383,
+   "digital": false
+  },
+  {
+   "name": "Kaldheim",
+   "code": "khm",
+   "set_type": "expansion",
+   "released_at": "2021-02-05",
+   "card_count": 407,
+   "digital": false
+  },
+  {
+   "name": "Zendikar Rising",
+   "code": "znr",
+   "set_type": "expansion",
+   "released_at": "2020-09-25",
+   "card_count": 392,
+   "digital": false
+  },
+  {
+   "name": "Ikoria: Lair of Behemoths",
+   "code": "iko",
+   "set_type": "expansion",
+   "released_at": "2020-04-24",
+   "card_count": 389,
+   "digital": false
+  },
+  {
+   "name": "Theros Beyond Death",
+   "code": "thb",
+   "set_type": "expansion",
+   "released_at": "2020-01-24",
+   "card_count": 358,
+   "digital": false
+  },
+  {
+   "name": "Throne of Eldraine",
+   "code": "eld",
+   "set_type": "expansion",
+   "released_at": "2019-10-04",
+   "card_count": 397,
+   "digital": false
+  },
+  {
+   "name": "War of the Spark",
+   "code": "war",
+   "set_type": "expansion",
+   "released_at": "2019-05-03",
+   "card_count": 311,
+   "digital": false
+  },
+  {
+   "name": "Ravnica Allegiance",
+   "code": "rna",
+   "set_type": "expansion",
+   "released_at": "2019-01-25",
+   "card_count": 273,
+   "digital": false
+  },
+  {
+   "name": "Guilds of Ravnica",
+   "code": "grn",
+   "set_type": "expansion",
+   "released_at": "2018-10-05",
+   "card_count": 273,
+   "digital": false
+  },
+  {
+   "name": "Dominaria",
+   "code": "dom",
+   "set_type": "expansion",
+   "released_at": "2018-04-27",
+   "card_count": 280,
+   "digital": false
+  },
+  {
+   "name": "Rivals of Ixalan",
+   "code": "rix",
+   "set_type": "expansion",
+   "released_at": "2018-01-19",
+   "card_count": 205,
+   "digital": false
+  },
+  {
+   "name": "Ixalan",
+   "code": "xln",
+   "set_type": "expansion",
+   "released_at": "2017-09-29",
+   "card_count": 289,
+   "digital": false
+  },
+  {
+   "name": "Hour of Devastation",
+   "code": "hou",
+   "set_type": "expansion",
+   "released_at": "2017-07-14",
+   "card_count": 209,
+   "digital": false
+  },
+  {
+   "name": "Amonkhet",
+   "code": "akh",
+   "set_type": "expansion",
+   "released_at": "2017-04-28",
+   "card_count": 287,
+   "digital": false
+  },
+  {
+   "name": "Aether Revolt",
+   "code": "aer",
+   "set_type": "expansion",
+   "released_at": "2017-01-20",
+   "card_count": 197,
+   "digital": false
+  },
+  {
+   "name": "Kaladesh",
+   "code": "kld",
+   "set_type": "expansion",
+   "released_at": "2016-09-30",
+   "card_count": 278,
+   "digital": false
+  },
+  {
+   "name": "Eldritch Moon",
+   "code": "emn",
+   "set_type": "expansion",
+   "released_at": "2016-07-22",
+   "card_count": 208,
+   "digital": false
+  },
+  {
+   "name": "Shadows over Innistrad",
+   "code": "soi",
+   "set_type": "expansion",
+   "released_at": "2016-04-08",
+   "card_count": 302,
+   "digital": false
+  },
+  {
+   "name": "Oath of the Gatewatch",
+   "code": "ogw",
+   "set_type": "expansion",
+   "released_at": "2016-01-22",
+   "card_count": 187,
+   "digital": false
+  },
+  {
+   "name": "Battle for Zendikar",
+   "code": "bfz",
+   "set_type": "expansion",
+   "released_at": "2015-10-02",
+   "card_count": 299,
+   "digital": false
+  },
+  {
+   "name": "Dragons of Tarkir",
+   "code": "dtk",
+   "set_type": "expansion",
+   "released_at": "2015-03-27",
+   "card_count": 264,
+   "digital": false
+  },
+  {
+   "name": "Fate Reforged",
+   "code": "frf",
+   "set_type": "expansion",
+   "released_at": "2015-01-23",
+   "card_count": 191,
+   "digital": false
+  },
+  {
+   "name": "Khans of Tarkir",
+   "code": "ktk",
+   "set_type": "expansion",
+   "released_at": "2014-09-26",
+   "card_count": 293,
+   "digital": false
+  },
+  {
+   "name": "Journey into Nyx",
+   "code": "jou",
+   "set_type": "expansion",
+   "released_at": "2014-05-02",
+   "card_count": 165,
+   "digital": false
+  },
+  {
+   "name": "Born of the Gods",
+   "code": "bng",
+   "set_type": "expansion",
+   "released_at": "2014-02-07",
+   "card_count": 165,
+   "digital": false
+  },
+  {
+   "name": "Theros",
+   "code": "ths",
+   "set_type": "expansion",
+   "released_at": "2013-09-27",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Dragon's Maze",
+   "code": "dgm",
+   "set_type": "expansion",
+   "released_at": "2013-05-03",
+   "card_count": 156,
+   "digital": false
+  },
+  {
+   "name": "Gatecrash",
+   "code": "gtc",
+   "set_type": "expansion",
+   "released_at": "2013-02-01",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Return to Ravnica",
+   "code": "rtr",
+   "set_type": "expansion",
+   "released_at": "2012-10-05",
+   "card_count": 274,
+   "digital": false
+  },
+  {
+   "name": "Avacyn Restored",
+   "code": "avr",
+   "set_type": "expansion",
+   "released_at": "2012-05-04",
+   "card_count": 244,
+   "digital": false
+  },
+  {
+   "name": "Dark Ascension",
+   "code": "dka",
+   "set_type": "expansion",
+   "released_at": "2012-02-03",
+   "card_count": 158,
+   "digital": false
+  },
+  {
+   "name": "Innistrad",
+   "code": "isd",
+   "set_type": "expansion",
+   "released_at": "2011-09-30",
+   "card_count": 264,
+   "digital": false
+  },
+  {
+   "name": "New Phyrexia",
+   "code": "nph",
+   "set_type": "expansion",
+   "released_at": "2011-05-13",
+   "card_count": 175,
+   "digital": false
+  },
+  {
+   "name": "Mirrodin Besieged",
+   "code": "mbs",
+   "set_type": "expansion",
+   "released_at": "2011-02-04",
+   "card_count": 155,
+   "digital": false
+  },
+  {
+   "name": "Scars of Mirrodin",
+   "code": "som",
+   "set_type": "expansion",
+   "released_at": "2010-10-01",
+   "card_count": 249,
+   "digital": false
+  },
+  {
+   "name": "Rise of the Eldrazi",
+   "code": "roe",
+   "set_type": "expansion",
+   "released_at": "2010-04-23",
+   "card_count": 248,
+   "digital": false
+  },
+  {
+   "name": "Worldwake",
+   "code": "wwk",
+   "set_type": "expansion",
+   "released_at": "2010-02-05",
+   "card_count": 145,
+   "digital": false
+  }
+ ],
+ "eligible": [
+  "wwk",
+  "roe",
+  "m11",
+  "som",
+  "mbs",
+  "nph",
+  "m12",
+  "isd",
+  "dka",
+  "avr",
+  "m13",
+  "rtr",
+  "gtc",
+  "dgm",
+  "m14",
+  "ths",
+  "bng",
+  "jou",
+  "m15",
+  "ktk",
+  "frf",
+  "dtk",
+  "ori",
+  "bfz",
+  "ogw",
+  "soi",
+  "emn",
+  "kld",
+  "aer",
+  "akh",
+  "hou",
+  "xln",
+  "rix",
+  "dom",
+  "m19",
+  "grn",
+  "rna",
+  "war",
+  "m20",
+  "eld",
+  "thb",
+  "iko",
+  "m21",
+  "znr",
+  "khm",
+  "stx",
+  "afr",
+  "mid",
+  "vow",
+  "neo",
+  "snc",
+  "dmu",
+  "bro",
+  "one",
+  "mom",
+  "mat",
+  "woe",
+  "lci",
+  "mkm",
+  "big",
+  "otj",
+  "blb",
+  "dsk",
+  "fdn",
+  "dft",
+  "tdm",
+  "eoe",
+  "ecl",
+  "sos",
+  "fra"
+ ]
+}

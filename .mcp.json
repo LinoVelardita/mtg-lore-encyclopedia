@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "scryfall": {
+      "command": "node",
+      "args": ["vendor/scryfall-mcp/dist/index.js"],
+      "env": { "SCRYFALL_USER_AGENT": "MTGLoreEncyclopedia/0.1", "LOG_LEVEL": "error" }
+    }
+  }
+}
