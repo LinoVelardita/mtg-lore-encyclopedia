@@ -1,0 +1,707 @@
+{
+ "generated_at": "2026-12-19T10:38:14.107Z",
+ "sets": [
+  {
+   "code": "wwk",
+   "name": "Worldwake",
+   "status": "authored",
+   "cards": 145,
+   "inferred": 128,
+   "with_relations": 40,
+   "alternates": 0,
+   "italian_prints": 145
+  },
+  {
+   "code": "roe",
+   "name": "Rise of the Eldrazi",
+   "status": "authored",
+   "cards": 248,
+   "inferred": 233,
+   "with_relations": 54,
+   "alternates": 0,
+   "italian_prints": 248
+  },
+  {
+   "code": "m11",
+   "name": "Magic 2011",
+   "status": "summary",
+   "cards": 249,
+   "inferred": 244,
+   "with_relations": 23,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "som",
+   "name": "Scars of Mirrodin",
+   "status": "authored",
+   "cards": 249,
+   "inferred": 235,
+   "with_relations": 68,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "mbs",
+   "name": "Mirrodin Besieged",
+   "status": "authored",
+   "cards": 155,
+   "inferred": 150,
+   "with_relations": 66,
+   "alternates": 0,
+   "italian_prints": 155
+  },
+  {
+   "code": "nph",
+   "name": "New Phyrexia",
+   "status": "authored",
+   "cards": 175,
+   "inferred": 167,
+   "with_relations": 65,
+   "alternates": 0,
+   "italian_prints": 175
+  },
+  {
+   "code": "m12",
+   "name": "Magic 2012",
+   "status": "summary",
+   "cards": 249,
+   "inferred": 244,
+   "with_relations": 31,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "isd",
+   "name": "Innistrad",
+   "status": "authored",
+   "cards": 264,
+   "inferred": 246,
+   "with_relations": 82,
+   "alternates": 0,
+   "italian_prints": 264
+  },
+  {
+   "code": "dka",
+   "name": "Dark Ascension",
+   "status": "authored",
+   "cards": 158,
+   "inferred": 149,
+   "with_relations": 61,
+   "alternates": 0,
+   "italian_prints": 158
+  },
+  {
+   "code": "avr",
+   "name": "Avacyn Restored",
+   "status": "authored",
+   "cards": 244,
+   "inferred": 229,
+   "with_relations": 75,
+   "alternates": 0,
+   "italian_prints": 244
+  },
+  {
+   "code": "m13",
+   "name": "Magic 2013",
+   "status": "summary",
+   "cards": 249,
+   "inferred": 238,
+   "with_relations": 57,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "rtr",
+   "name": "Return to Ravnica",
+   "status": "authored",
+   "cards": 274,
+   "inferred": 266,
+   "with_relations": 105,
+   "alternates": 0,
+   "italian_prints": 274
+  },
+  {
+   "code": "gtc",
+   "name": "Gatecrash",
+   "status": "authored",
+   "cards": 249,
+   "inferred": 242,
+   "with_relations": 117,
+   "alternates": 0,
+   "italian_prints": 248
+  },
+  {
+   "code": "dgm",
+   "name": "Dragon's Maze",
+   "status": "authored",
+   "cards": 156,
+   "inferred": 145,
+   "with_relations": 133,
+   "alternates": 0,
+   "italian_prints": 141
+  },
+  {
+   "code": "m14",
+   "name": "Magic 2014",
+   "status": "summary",
+   "cards": 249,
+   "inferred": 244,
+   "with_relations": 24,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "ths",
+   "name": "Theros",
+   "status": "authored",
+   "cards": 249,
+   "inferred": 226,
+   "with_relations": 93,
+   "alternates": 0,
+   "italian_prints": 249
+  },
+  {
+   "code": "bng",
+   "name": "Born of the Gods",
+   "status": "authored",
+   "cards": 165,
+   "inferred": 152,
+   "with_relations": 67,
+   "alternates": 0,
+   "italian_prints": 165
+  },
+  {
+   "code": "jou",
+   "name": "Journey into Nyx",
+   "status": "authored",
+   "cards": 165,
+   "inferred": 149,
+   "with_relations": 66,
+   "alternates": 0,
+   "italian_prints": 165
+  },
+  {
+   "code": "m15",
+   "name": "Magic 2015",
+   "status": "summary",
+   "cards": 284,
+   "inferred": 272,
+   "with_relations": 23,
+   "alternates": 0,
+   "italian_prints": 284
+  },
+  {
+   "code": "ktk",
+   "name": "Khans of Tarkir",
+   "status": "authored",
+   "cards": 269,
+   "inferred": 264,
+   "with_relations": 96,
+   "alternates": 24,
+   "italian_prints": 269
+  },
+  {
+   "code": "frf",
+   "name": "Fate Reforged",
+   "status": "authored",
+   "cards": 185,
+   "inferred": 174,
+   "with_relations": 91,
+   "alternates": 6,
+   "italian_prints": 185
+  },
+  {
+   "code": "dtk",
+   "name": "Dragons of Tarkir",
+   "status": "authored",
+   "cards": 264,
+   "inferred": 254,
+   "with_relations": 135,
+   "alternates": 0,
+   "italian_prints": 264
+  },
+  {
+   "code": "ori",
+   "name": "Magic Origins",
+   "status": "authored",
+   "cards": 288,
+   "inferred": 269,
+   "with_relations": 77,
+   "alternates": 0,
+   "italian_prints": 288
+  },
+  {
+   "code": "bfz",
+   "name": "Battle for Zendikar",
+   "status": "authored",
+   "cards": 274,
+   "inferred": 253,
+   "with_relations": 100,
+   "alternates": 25,
+   "italian_prints": 249
+  },
+  {
+   "code": "ogw",
+   "name": "Oath of the Gatewatch",
+   "status": "authored",
+   "cards": 184,
+   "inferred": 168,
+   "with_relations": 67,
+   "alternates": 3,
+   "italian_prints": 182
+  },
+  {
+   "code": "soi",
+   "name": "Shadows over Innistrad",
+   "status": "authored",
+   "cards": 297,
+   "inferred": 273,
+   "with_relations": 105,
+   "alternates": 5,
+   "italian_prints": 297
+  },
+  {
+   "code": "emn",
+   "name": "Eldritch Moon",
+   "status": "authored",
+   "cards": 208,
+   "inferred": 193,
+   "with_relations": 94,
+   "alternates": 0,
+   "italian_prints": 208
+  },
+  {
+   "code": "kld",
+   "name": "Kaladesh",
+   "status": "authored",
+   "cards": 274,
+   "inferred": 253,
+   "with_relations": 80,
+   "alternates": 4,
+   "italian_prints": 274
+  },
+  {
+   "code": "aer",
+   "name": "Aether Revolt",
+   "status": "authored",
+   "cards": 194,
+   "inferred": 178,
+   "with_relations": 83,
+   "alternates": 3,
+   "italian_prints": 194
+  },
+  {
+   "code": "akh",
+   "name": "Amonkhet",
+   "status": "authored",
+   "cards": 287,
+   "inferred": 267,
+   "with_relations": 93,
+   "alternates": 0,
+   "italian_prints": 287
+  },
+  {
+   "code": "hou",
+   "name": "Hour of Devastation",
+   "status": "authored",
+   "cards": 209,
+   "inferred": 197,
+   "with_relations": 73,
+   "alternates": 0,
+   "italian_prints": 208
+  },
+  {
+   "code": "xln",
+   "name": "Ixalan",
+   "status": "authored",
+   "cards": 289,
+   "inferred": 275,
+   "with_relations": 57,
+   "alternates": 0,
+   "italian_prints": 289
+  },
+  {
+   "code": "rix",
+   "name": "Rivals of Ixalan",
+   "status": "authored",
+   "cards": 205,
+   "inferred": 189,
+   "with_relations": 67,
+   "alternates": 0,
+   "italian_prints": 205
+  },
+  {
+   "code": "dom",
+   "name": "Dominaria",
+   "status": "authored",
+   "cards": 279,
+   "inferred": 225,
+   "with_relations": 124,
+   "alternates": 0,
+   "italian_prints": 279
+  },
+  {
+   "code": "m19",
+   "name": "Core Set 2019",
+   "status": "authored",
+   "cards": 313,
+   "inferred": 292,
+   "with_relations": 52,
+   "alternates": 0,
+   "italian_prints": 313
+  },
+  {
+   "code": "grn",
+   "name": "Guilds of Ravnica",
+   "status": "authored",
+   "cards": 272,
+   "inferred": 258,
+   "with_relations": 101,
+   "alternates": 0,
+   "italian_prints": 261
+  },
+  {
+   "code": "rna",
+   "name": "Ravnica Allegiance",
+   "status": "authored",
+   "cards": 272,
+   "inferred": 261,
+   "with_relations": 107,
+   "alternates": 0,
+   "italian_prints": 271
+  },
+  {
+   "code": "war",
+   "name": "War of the Spark",
+   "status": "authored",
+   "cards": 274,
+   "inferred": 223,
+   "with_relations": 163,
+   "alternates": 36,
+   "italian_prints": 274
+  },
+  {
+   "code": "m20",
+   "name": "Core Set 2020",
+   "status": "summary",
+   "cards": 343,
+   "inferred": 320,
+   "with_relations": 47,
+   "alternates": 1,
+   "italian_prints": 343
+  },
+  {
+   "code": "eld",
+   "name": "Throne of Eldraine",
+   "status": "authored",
+   "cards": 299,
+   "inferred": 274,
+   "with_relations": 80,
+   "alternates": 91,
+   "italian_prints": 279
+  },
+  {
+   "code": "thb",
+   "name": "Theros Beyond Death",
+   "status": "authored",
+   "cards": 282,
+   "inferred": 237,
+   "with_relations": 134,
+   "alternates": 69,
+   "italian_prints": 282
+  },
+  {
+   "code": "iko",
+   "name": "Ikoria: Lair of Behemoths",
+   "status": "authored",
+   "cards": 275,
+   "inferred": 232,
+   "with_relations": 84,
+   "alternates": 107,
+   "italian_prints": 274
+  },
+  {
+   "code": "m21",
+   "name": "Core Set 2021",
+   "status": "summary",
+   "cards": 294,
+   "inferred": 274,
+   "with_relations": 45,
+   "alternates": 96,
+   "italian_prints": 291
+  },
+  {
+   "code": "znr",
+   "name": "Zendikar Rising",
+   "status": "authored",
+   "cards": 280,
+   "inferred": 239,
+   "with_relations": 89,
+   "alternates": 105,
+   "italian_prints": 280
+  },
+  {
+   "code": "khm",
+   "name": "Kaldheim",
+   "status": "authored",
+   "cards": 310,
+   "inferred": 257,
+   "with_relations": 114,
+   "alternates": 90,
+   "italian_prints": 310
+  },
+  {
+   "code": "stx",
+   "name": "Strixhaven: School of Mages",
+   "status": "authored",
+   "cards": 280,
+   "inferred": 255,
+   "with_relations": 130,
+   "alternates": 96,
+   "italian_prints": 280
+  },
+  {
+   "code": "afr",
+   "name": "Adventures in the Forgotten Realms",
+   "status": "authored",
+   "cards": 281,
+   "inferred": 247,
+   "with_relations": 16,
+   "alternates": 114,
+   "italian_prints": 280
+  },
+  {
+   "code": "mid",
+   "name": "Innistrad: Midnight Hunt",
+   "status": "authored",
+   "cards": 277,
+   "inferred": 251,
+   "with_relations": 80,
+   "alternates": 108,
+   "italian_prints": 277
+  },
+  {
+   "code": "vow",
+   "name": "Innistrad: Crimson Vow",
+   "status": "authored",
+   "cards": 277,
+   "inferred": 248,
+   "with_relations": 86,
+   "alternates": 125,
+   "italian_prints": 277
+  },
+  {
+   "code": "neo",
+   "name": "Kamigawa: Neon Dynasty",
+   "status": "authored",
+   "cards": 302,
+   "inferred": 253,
+   "with_relations": 92,
+   "alternates": 206,
+   "italian_prints": 292
+  },
+  {
+   "code": "snc",
+   "name": "Streets of New Capenna",
+   "status": "authored",
+   "cards": 281,
+   "inferred": 261,
+   "with_relations": 81,
+   "alternates": 181,
+   "italian_prints": 280
+  },
+  {
+   "code": "dmu",
+   "name": "Dominaria United",
+   "status": "authored",
+   "cards": 286,
+   "inferred": 226,
+   "with_relations": 122,
+   "alternates": 143,
+   "italian_prints": 286
+  },
+  {
+   "code": "bro",
+   "name": "The Brothers' War",
+   "status": "authored",
+   "cards": 295,
+   "inferred": 264,
+   "with_relations": 131,
+   "alternates": 85,
+   "italian_prints": 295
+  },
+  {
+   "code": "one",
+   "name": "Phyrexia: All Will Be One",
+   "status": "authored",
+   "cards": 276,
+   "inferred": 239,
+   "with_relations": 99,
+   "alternates": 195,
+   "italian_prints": 271
+  },
+  {
+   "code": "mom",
+   "name": "March of the Machine",
+   "status": "authored",
+   "cards": 306,
+   "inferred": 281,
+   "with_relations": 69,
+   "alternates": 74,
+   "italian_prints": 303
+  },
+  {
+   "code": "mat",
+   "name": "March of the Machine: The Aftermath",
+   "status": "authored",
+   "cards": 50,
+   "inferred": 31,
+   "with_relations": 11,
+   "alternates": 178,
+   "italian_prints": 50
+  },
+  {
+   "code": "woe",
+   "name": "Wilds of Eldraine",
+   "status": "authored",
+   "cards": 291,
+   "inferred": 264,
+   "with_relations": 78,
+   "alternates": 83,
+   "italian_prints": 291
+  },
+  {
+   "code": "lci",
+   "name": "The Lost Caverns of Ixalan",
+   "status": "authored",
+   "cards": 301,
+   "inferred": 269,
+   "with_relations": 94,
+   "alternates": 107,
+   "italian_prints": 298
+  },
+  {
+   "code": "mkm",
+   "name": "Murders at Karlov Manor",
+   "status": "authored",
+   "cards": 286,
+   "inferred": 263,
+   "with_relations": 89,
+   "alternates": 155,
+   "italian_prints": 285
+  },
+  {
+   "code": "big",
+   "name": "The Big Score",
+   "status": "authored",
+   "cards": 30,
+   "inferred": 29,
+   "with_relations": 0,
+   "alternates": 65,
+   "italian_prints": 30
+  },
+  {
+   "code": "otj",
+   "name": "Outlaws of Thunder Junction",
+   "status": "authored",
+   "cards": 286,
+   "inferred": 243,
+   "with_relations": 56,
+   "alternates": 81,
+   "italian_prints": 286
+  },
+  {
+   "code": "blb",
+   "name": "Bloomburrow",
+   "status": "authored",
+   "cards": 304,
+   "inferred": 279,
+   "with_relations": 30,
+   "alternates": 87,
+   "italian_prints": 284
+  },
+  {
+   "code": "dsk",
+   "name": "Duskmourn: House of Horror",
+   "status": "authored",
+   "cards": 301,
+   "inferred": 279,
+   "with_relations": 45,
+   "alternates": 109,
+   "italian_prints": 301
+  },
+  {
+   "code": "fdn",
+   "name": "Foundations",
+   "status": "summary",
+   "cards": 573,
+   "inferred": 527,
+   "with_relations": 64,
+   "alternates": 196,
+   "italian_prints": 410
+  },
+  {
+   "code": "dft",
+   "name": "Aetherdrift",
+   "status": "summary",
+   "cards": 291,
+   "inferred": 259,
+   "with_relations": 49,
+   "alternates": 252,
+   "italian_prints": 291
+  },
+  {
+   "code": "tdm",
+   "name": "Tarkir: Dragonstorm",
+   "status": "summary",
+   "cards": 298,
+   "inferred": 279,
+   "with_relations": 102,
+   "alternates": 121,
+   "italian_prints": 286
+  },
+  {
+   "code": "eoe",
+   "name": "Edge of Eternities",
+   "status": "summary",
+   "cards": 271,
+   "inferred": 256,
+   "with_relations": 32,
+   "alternates": 122,
+   "italian_prints": 271
+  },
+  {
+   "code": "ecl",
+   "name": "Lorwyn Eclipsed",
+   "status": "summary",
+   "cards": 288,
+   "inferred": 270,
+   "with_relations": 38,
+   "alternates": 113,
+   "italian_prints": 283
+  },
+  {
+   "code": "sos",
+   "name": "Secrets of Strixhaven",
+   "status": "stub",
+   "cards": 282,
+   "inferred": 252,
+   "with_relations": 84,
+   "alternates": 80,
+   "italian_prints": 281
+  },
+  {
+   "code": "fra",
+   "name": "Reality Fracture",
+   "status": "stub",
+   "cards": 291,
+   "inferred": 216,
+   "with_relations": 122,
+   "alternates": 154,
+   "italian_prints": 290
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}
