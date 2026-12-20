@@ -383,7 +383,12 @@ function retellingHtml(rt, C, doc, { drop = true, headings = 'h3', omit = null }
       if (typeof p === 'string') { if (p.trim()) break; continue; }
       if (p.card) cut = k;
     }
-    const tail = parts.slice(cut).filter((p) => p.card && p.card !== omit);
+    // Trailing references are shown only as plates; cards named inside the text keep their link
+    // and also get a plate (up to three per paragraph besides the trailing ones).
+    const seen = new Set();
+    const uniq = (arr) => arr.filter((p) => p.card && p.card !== omit && !seen.has(p.card) && seen.add(p.card));
+    const trailing = uniq(parts.slice(cut));
+    const tail = [...trailing, ...uniq(parts.slice(0, cut)).slice(0, Math.max(0, 3 - trailing.length))];
     const cites = parts.slice(cut).filter((p) => p.cite).flatMap((p) => p.cite);
     const body = parts.slice(0, cut).map((p) => (typeof p === 'string' ? esc(p) : p.cite ? C.sup(p.cite) : p.card === omit ? `<mark class="cref-self">${esc(p.text)}</mark>` : `<a class="cref" href="${cardHash(esc(p.card))}">${esc(p.text)}</a>`)).join('').trimEnd();
     const plates = tail.length ? `<div class="rt-plates">${tail.map((p) => plate(p.card, p.text, p.image)).join('')}</div>` : '';

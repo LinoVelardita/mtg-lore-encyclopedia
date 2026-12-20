@@ -135,13 +135,13 @@ export default {
     headline: 'In una valle di animali, la topolina Mabel raccoglie l’eredità di un eroe contro le Bestie della Calamità.',
     overview: [
       'Bloomburrow presenta un piano di piccoli animali — topi, conigli, rane, lontre, pipistrelli, uccelli, lucertole, procioni, ratti e scoiattoli — che vivono nella Valle, minacciati da enormi Bestie della Calamità.',
-      'Mabel, una topolina, eredita il retaggio del guerriero Cragflame e parte per proteggere la Valle insieme a compagni delle sue molte comunità.',
+      'Mabel, una topolina, eredita la leggendaria spada Piccardente e parte per proteggere la Valle insieme a compagni delle sue molte comunità.',
     ],
     setting: 'La Valle e le sue comunità di animali.',
     characters: {},
     factions: {},
     events: {
-      'mabels-quest': { name: 'L’impresa di Mabel', text: 'Mabel raccoglie l’eredità di Cragflame per difendere la Valle.' },
+      'mabels-quest': { name: 'L’impresa di Mabel', text: 'Mabel impugna la spada Piccardente per difendere la Valle.' },
     },
   },
   dsk: {

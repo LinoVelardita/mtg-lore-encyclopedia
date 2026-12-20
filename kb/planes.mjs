@@ -80,7 +80,7 @@ export const planes = [
     sources: ['story-otj'] },
   { id: 'bloomburrow', name: 'Bloomburrow', color: '#6f9a3a',
     summary: 'Bloomburrow is a plane of animalfolk where small creatures of the Valley live in communities threatened by great Calamity Beasts.',
-    description: 'In the Valley, mice, rabbits, frogs, otters, bats, birds, lizards, raccoons, rats and squirrels form ten animalfolk communities. Mabel, a mouse, sets out to recover the warrior Cragflame\u2019s legacy and to defend the Valley from the Calamity Beasts and the threat behind them.',
+    description: 'In the Valley, mice, rabbits, frogs, otters, bats, birds, lizards, raccoons, rats and squirrels form ten animalfolk communities. Mabel, a mouse, takes up Cragflame, the legendary sword of an old hero of the Valley, and sets out to defend the Valley from the Calamity Beasts and the threat behind them.',
     sources: ['story-blb'] },
   { id: 'duskmourn', name: 'Duskmourn', color: '#6a2f3e',
     summary: 'Duskmourn is a plane consumed by the House, a sentient, ever-expanding haunted mansion that feeds on fear.',

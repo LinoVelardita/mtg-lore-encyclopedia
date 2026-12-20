@@ -138,11 +138,11 @@ export default [
     headline: 'In a valley of animalfolk, the mouse Mabel takes up a hero\u2019s legacy against the Calamity Beasts.',
     overview: [
       'Bloomburrow introduces a plane of small animalfolk — mice, rabbits, frogs, otters, bats, birds, lizards, raccoons, rats and squirrels — living in the Valley, menaced by enormous Calamity Beasts.',
-      'Mabel, a mouse, inherits the legacy of the warrior Cragflame and sets out to protect the Valley with companions from its many communities.',
+      'Mabel, a mouse, inherits the legendary sword Cragflame and sets out to protect the Valley with companions from its many communities.',
     ],
     setting: 'The Valley and its animalfolk communities.',
     characters: {}, factions: {}, locations: [],
-    events: [{ id: 'mabels-quest', name: 'Mabel\u2019s quest', text: 'Mabel takes up Cragflame\u2019s legacy to defend the Valley.', characters: [], locations: [] }],
+    events: [{ id: 'mabels-quest', name: 'Mabel\u2019s quest', text: 'Mabel takes up the sword Cragflame to defend the Valley.', characters: [], locations: [] }],
     sources: ['story-blb'],
   },
   {

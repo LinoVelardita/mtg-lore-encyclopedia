@@ -60,7 +60,7 @@ export default {
     description: 'Thunder Junction divenne un centro dei viaggi tra i piani dopo l’apertura degli omenpath. Bande di fuorilegge, tutori della legge e cercatori si contendono il piano; Oko riunì una banda di fuorilegge, tra cui suo figlio Kellan, per svaligiare il caveau di Akul, capo della Hellspur Posse.' },
   bloomburrow: { name: 'Bloomburrow', d: 'di Bloomburrow',
     summary: 'Bloomburrow è un piano di animali antropomorfi, dove le piccole creature della Valle vivono in comunità minacciate dalle grandi Bestie della Calamità.',
-    description: 'Nella Valle topi, conigli, rane, lontre, pipistrelli, uccelli, lucertole, procioni, ratti e scoiattoli formano dieci comunità. Mabel, una topina, parte per recuperare l’eredità della guerriera Cragflame e per difendere la Valle dalle Bestie della Calamità e dalla minaccia che si cela dietro di esse.' },
+    description: 'Nella Valle topi, conigli, rane, lontre, pipistrelli, uccelli, lucertole, procioni, ratti e scoiattoli formano dieci comunità. Mabel, una topina, impugna Piccardente, la leggendaria spada di un’antica eroina della Valle, e parte per difendere la Valle dalle Bestie della Calamità e dalla minaccia che si cela dietro di esse.' },
   duskmourn: { name: 'Duskmourn', d: 'di Duskmourn',
     summary: 'Duskmourn è un piano consumato dalla Casa, una dimora infestata, senziente e in continua espansione, che si nutre di paura.',
     description: 'La Casa di Duskmourn è un mondo da film dell’orrore fatto di stanze, corridoi e incubi. I sopravvissuti si uniscono per resistere, mentre un culto venera Valgavoth, il demone che governa la Casa. Un gruppo di planeswalker e alleati, tra cui Kaito, Niko, Tyvar, Zimone e Nashi, entrò nella Casa per affrontare Valgavoth.' },
