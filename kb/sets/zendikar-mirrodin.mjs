@@ -142,10 +142,10 @@ export default [
     headline: 'A strike team of planeswalkers invades New Phyrexia to stop Elesh Norn \u2014 and fails.',
     overview: [
       'Phyrexia: All Will Be One returns to New Phyrexia years after its conquest. Elesh Norn, now the unchallenged leader of the Praetors, prepares to invade the whole Multiverse. A strike team of planeswalkers and allies travels to the plane to stop her before the invasion can begin.',
-      'The mission goes wrong: Ajani Goldmane is revealed as a compleated sleeper agent, and several members of the team, including Vraska, Jace Beleren and Nissa Revane, are compleated. Mirran survivors led by Koth and the phyresis-immune Melira fight alongside the team. The set ends with Phyrexia poised to invade the Multiverse in March of the Machine.',
+      'The mission goes wrong: Ajani Goldmane, unmasked on Dominaria as a compleated sleeper agent, fights for Phyrexia, and several members of the team, including Vraska, Jace Beleren and Nissa Revane, are compleated. Mirran survivors led by Koth and the phyresis-immune Melira fight alongside the team. The set ends with Phyrexia poised to invade the Multiverse in March of the Machine.',
     ],
     setting: 'New Phyrexia is organized in spheres dominated by five factions: the Machine Orthodoxy (white), the Progress Engine (blue), the Seventh Sphere (black), the Quiet Furnace (red) and the Vicious Swarm (green).',
-    characters: { 'elesh-norn': 'Mother of Machines, preparing the invasion', 'jin-gitaxias': 'Praetor', sheoldred: 'Praetor', urabrask: 'Praetor at odds with Norn', vorinclex: 'Praetor', koth: 'leads Mirran survivors', 'ajani-goldmane': 'revealed as a sleeper agent', vraska: 'compleated', 'jace-beleren': 'compleated', 'nissa-revane': 'compleated', 'kaya': 'member of the strike team', 'kaito-shizuki': 'member of the strike team', 'nahiri': 'compleated' },
+    characters: { 'elesh-norn': 'Mother of Machines, preparing the invasion', 'jin-gitaxias': 'Praetor', sheoldred: 'Praetor', urabrask: 'Praetor at odds with Norn', vorinclex: 'Praetor', koth: 'leads Mirran survivors', 'ajani-goldmane': 'compleated, fights for Phyrexia', vraska: 'compleated', 'jace-beleren': 'compleated', 'nissa-revane': 'compleated', 'kaya': 'member of the strike team', 'kaito-shizuki': 'member of the strike team', 'nahiri': 'compleated' },
     factions: { phyrexia: 'the five Phyrexian factions', mirrans: 'the last Mirran survivors' },
     locations: [],
     events: [

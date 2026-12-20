@@ -28,7 +28,7 @@ At the edge of eternity Elspeth Tirel made a choice: the fight would not end wit
 
 The war still had to be stopped on a thousand fronts. The dryad planeswalker Wrenn reached out to Teferi through the Blind Eternities, and an impossible connection flared across the void. [[Transcendent Message]] The people of Zhalfir, hidden beyond the veil of time since Teferi had phased their nation out of Dominaria, had waited for this moment. Their griffin riders arrived with the force of a gathered storm. [[Thunderhead Squadron]] [@story-mom, @story-dom]
 
-Chandra stayed with Wrenn when the rest of the Gatewatch fell back. [[Into the Fire]] Even as she burned, Wrenn bent Realmbreaker to her will, and with Teferi's magic New Phyrexia itself phased out of existence. Across the Multiverse the glistening oil was cut off from its source, and the compleated invaders stopped moving and crumpled to the ground. [[Render Inert]] [@story-mom]
+Chandra stayed with Wrenn when the rest of the Gatewatch fell back. [[Into the Fire]] Even as she burned, Wrenn bent Realmbreaker to her will. Across the Multiverse the glistening oil was cut off from its source, and the compleated invaders stopped moving and crumpled to the ground. [[Render Inert]] [@story-mom]
 
 Protective Halo from New Capenna had flooded the planes as well, and on Theros people who had never seen an angel knew a blessing when it came. [[Surge of Salvation]] The Tree's broken branches stayed behind as omenpaths, roads between worlds that anyone could walk without a spark. Wrenn did not live to see them. [@story-mom]
 
