@@ -169,14 +169,14 @@ export default {
   war: {
     headline: 'Nicol Bolas invade Ravnica per rubare le scintille dei planeswalker del Multiverso.',
     overview: [
-      'War of the Spark raffigura l’invasione di Ravnica da parte di Nicol Bolas. Attraverso il Ponte Planare porta gli Eterni di Amonkhet, e un incantesimo antico, l’Elderspell, attira decine di planeswalker perché le loro scintille vengano raccolte e lo rendano un dio-imperatore.',
+      'War of the Spark raffigura l’invasione di Ravnica da parte di Nicol Bolas. Attraverso il Ponte Planare porta gli Eterni di Amonkhet. Un segnale richiama decine di planeswalker su Ravnica, il Sole Immortale impedisce loro di andarsene e un incantesimo antico, l’Elderspell, ne raccoglie le scintille per renderlo un dio-imperatore.',
       'Planeswalker e gilde si uniscono contro di lui. Gideon Jura muore proteggendo Liliana Vess, che si rivolta contro Bolas; Bolas viene sconfitto e imprigionato. Ogni busta conteneva una carta planeswalker, a rappresentare i molti viandanti coinvolti nella guerra. I romanzi War of the Spark: Ravnica e War of the Spark: Forsaken raccontano la storia.',
     ],
     setting: 'Tutta Ravnica diventa il campo di battaglia, dal Decimo Distretto alle sedi delle gilde.',
     characters: { 'nicol-bolas': 'l’invasore in cerca della divinità', 'gideon-jura': 'muore proteggendo Liliana', 'liliana-vess': 'si rivolta contro Bolas', 'jace-beleren': 'guida la difesa', 'chandra-nalaar': 'combatte Bolas', 'nissa-revane': 'combatte Bolas', 'ral-zarek': 'guida la resistenza delle gilde', vraska: 'si rivolta contro Bolas', kaya: 'combatte Bolas', ugin: 'partecipa all’imprigionamento di Bolas', 'dovin-baan': 'agente di Bolas', 'domri-rade': 'agente di Bolas', tezzeret: 'servitore di Bolas', 'niv-mizzet': 'diventa il nuovo Patto delle Gilde Vivente' },
     factions: { eternals: 'l’Orda del Terrore di Bolas', gatewatch: 'guidano la difesa', azorius: DEFENDS, boros: DEFENDS, dimir: DEFENDS, golgari: DEFENDS, gruul: DEFENDS, izzet: DEFENDS, orzhov: DEFENDS, rakdos: DEFENDS, selesnya: DEFENDS, simic: DEFENDS },
     events: {
-      'invasion-of-ravnica': { name: 'L’invasione di Ravnica', text: 'Bolas apre il Ponte Planare e gli Eterni marciano per Ravnica, mentre l’Elderspell intrappola i planeswalker sul piano.' },
+      'invasion-of-ravnica': { name: 'L’invasione di Ravnica', text: 'Bolas apre il Ponte Planare e gli Eterni marciano per Ravnica, mentre il Sole Immortale intrappola i planeswalker sul piano.' },
       'death-of-gideon': { name: 'La morte di Gideon', text: 'Gideon Jura si sacrifica per salvare Liliana Vess.' },
       'defeat-of-bolas': { name: 'La sconfitta di Bolas', text: 'I planeswalker e le gilde sconfiggono Bolas, che viene imprigionato.' },
     },

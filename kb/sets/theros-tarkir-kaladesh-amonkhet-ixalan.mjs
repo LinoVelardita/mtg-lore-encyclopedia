@@ -174,7 +174,7 @@ export default [
     code: 'hou', planes: ['amonkhet'],
     headline: 'The Hours arrive: Nicol Bolas returns to Amonkhet and the Gatewatch is defeated.',
     overview: [
-      'Hour of Devastation depicts the arrival of the Hours foretold in Naktamun\u2019s teachings. Nicol Bolas returns, the God-Eternals emerge and destroy most of Amonkhet\u2019s gods, and the Eternals march on the city.',
+      'Hour of Devastation depicts the arrival of the Hours foretold in Naktamun\u2019s teachings. Nicol Bolas returns with his three gods, most of Amonkhet\u2019s gods are destroyed, and the Eternals march on the city.',
       'The Gatewatch faces Bolas and is overwhelmed. Liliana kills the demon Razaketh, and Samut and the god Hazoret survive amid the devastation. Bolas\u2019s Eternal army is later used in the War of the Spark.',
     ],
     setting: 'Naktamun during the Hours, with the Hekma broken and the desert reaching the city.',
@@ -182,7 +182,7 @@ export default [
     factions: { eternals: 'Bolas\u2019s army', 'amonkhet-gods': 'mostly destroyed', gatewatch: 'defeated' },
     locations: ['naktamun', 'hekma', 'necropolis'],
     events: [
-      { id: 'return-of-the-god-pharaoh', name: 'The return of the God-Pharaoh', text: 'Bolas returns and the God-Eternals destroy Amonkhet\u2019s gods.', characters: ['nicol-bolas'], locations: ['naktamun'], cards: ['Nicol Bolas, God-Pharaoh', 'The Scarab God', 'The Locust God', 'The Scorpion God'] },
+      { id: 'return-of-the-god-pharaoh', name: 'The return of the God-Pharaoh', text: 'Bolas returns, and most of Amonkhet\u2019s gods are destroyed.', characters: ['nicol-bolas'], locations: ['naktamun'], cards: ['Nicol Bolas, God-Pharaoh', 'The Scarab God', 'The Locust God', 'The Scorpion God'] },
       { id: 'defeat-of-the-gatewatch', name: 'The defeat of the Gatewatch', text: 'The Gatewatch confronts Bolas and is overwhelmed.', characters: ['nicol-bolas', 'gideon-jura', 'jace-beleren', 'chandra-nalaar', 'nissa-revane', 'liliana-vess'], locations: [] },
     ],
     sources: ['story-hou', 'artbook-amonkhet'],

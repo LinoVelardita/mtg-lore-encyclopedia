@@ -142,7 +142,7 @@ export default {
   samut: { summary: 'una dissidente di Naktamun che smascherò le menzogne del Dio-Faraone',
     bio: 'Samut è una guerriera di Naktamun che mise in dubbio il dominio di Nicol Bolas. Sopravvisse all’Ora della Devastazione e la sua scintilla si accese.' },
   hazoret: { summary: 'la dea dello zelo di Amonkhet',
-    bio: 'Hazoret è la dea dell’ambizione e dello zelo di Amonkhet, l’ultima dei cinque dèi a sopravvivere all’Ora della Devastazione.' },
+    bio: 'Hazoret è la dea dello zelo di Amonkhet, l’ultima dei cinque dèi a sopravvivere all’Ora della Devastazione.' },
   huatli: { summary: 'una guerriera-poetessa dell’Impero del Sole',
     bio: 'Huatli è una guerriera-poetessa dell’Impero del Sole la cui scintilla si accese su Ixalan; in seguito guidò la difesa del suo piano contro Phyrexia ed esplorò il Nucleo.' },
   angrath: { summary: 'un planeswalker pirata minotauro',

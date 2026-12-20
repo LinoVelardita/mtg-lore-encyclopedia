@@ -11,7 +11,7 @@ Life on Ikoria had always changed quickly, and then the Ozolith appeared. When i
 
 ## Bonders and Walls
 
-Some humans answer the monsters with partnership. A bonder chooses a single creature and joins it in the eludha, a bond so complete that the two move as one and the human shares the companion's strengths. [[iko:Keensight Mentor]] Others answer with walls. Drannith is a human sanctuary enclosed by high ramparts and defended by the soldiers called Coppercoats, and its Sanctuary Guard turns bonders away at the gate. Other refuges stand elsewhere, among them Skysail, the floating city, whose shadow is followed by scavengers that feed on the monsters foolish enough to attack it. [[iko:Plummet]] [@story-iko, @pg-iko]
+Some humans answer the monsters with partnership. A bonder chooses a single creature and joins it in the eludha, a bond so complete that the two move as one and the human shares the companion's strengths. [[iko:Keensight Mentor]] Others answer with walls. Drannith is a human sanctuary enclosed by high ramparts and defended by the soldiers called Coppercoats, and its Sanctuary Guard turns bonders away at the gate. Other refuges stand elsewhere, among them Skysail, the floating city, whose shadow is followed by scavengers that feast on the monsters that attack it. [[iko:Plummet]] [@story-iko, @pg-iko]
 
 > "Our sanctuaries must be beacons of reason and calm or else they will fall."
 — [[iko:Drannith Magistrate]]

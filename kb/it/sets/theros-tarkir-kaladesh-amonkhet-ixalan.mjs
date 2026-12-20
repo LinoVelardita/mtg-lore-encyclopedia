@@ -153,14 +153,14 @@ export default {
   hou: {
     headline: 'Arrivano le Ore: Nicol Bolas torna su Amonkhet e i Guardiani vengono sconfitti.',
     overview: [
-      'Hour of Devastation raffigura l’arrivo delle Ore predette dagli insegnamenti di Naktamun. Nicol Bolas ritorna, gli Dèi-Eterni emergono e distruggono la maggior parte degli dèi di Amonkhet, e gli Eterni marciano sulla città.',
+      'Hour of Devastation raffigura l’arrivo delle Ore predette dagli insegnamenti di Naktamun. Nicol Bolas ritorna con i suoi tre dèi, la maggior parte degli dèi di Amonkhet viene distrutta e gli Eterni marciano sulla città.',
       'I Guardiani affrontano Bolas e vengono sopraffatti. Liliana uccide il demone Razaketh, e Samut e la dea Hazoret sopravvivono alla devastazione. L’esercito di Eterni di Bolas verrà poi usato nella Guerra della Scintilla.',
     ],
     setting: 'Naktamun durante le Ore, con l’Hekma infranta e il deserto che raggiunge la città.',
     characters: { 'nicol-bolas': 'ritorna come Dio-Faraone', 'liliana-vess': 'uccide Razaketh', samut: 'sopravvissuta', hazoret: 'dea sopravvissuta', 'gideon-jura': BY_BOLAS, 'jace-beleren': BY_BOLAS, 'chandra-nalaar': 'sconfitta da Bolas', 'nissa-revane': 'sconfitta da Bolas' },
     factions: { eternals: 'l’esercito di Bolas', 'amonkhet-gods': 'in gran parte distrutti', gatewatch: 'sconfitti' },
     events: {
-      'return-of-the-god-pharaoh': { name: 'Il ritorno del Dio-Faraone', text: 'Bolas ritorna e gli Dèi-Eterni distruggono gli dèi di Amonkhet.' },
+      'return-of-the-god-pharaoh': { name: 'Il ritorno del Dio-Faraone', text: 'Bolas ritorna, e la maggior parte degli dèi di Amonkhet viene distrutta.' },
       'defeat-of-the-gatewatch': { name: 'La sconfitta dei Guardiani', text: 'I Guardiani affrontano Bolas e vengono sopraffatti.' },
     },
   },

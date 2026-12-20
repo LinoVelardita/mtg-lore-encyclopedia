@@ -188,7 +188,7 @@ export default [
     code: 'war', planes: ['ravnica'],
     headline: 'Nicol Bolas invades Ravnica to steal the sparks of the Multiverse\u2019s planeswalkers.',
     overview: [
-      'War of the Spark depicts Nicol Bolas\u2019s invasion of Ravnica. Through the Planar Bridge he brings the Eternals of Amonkhet, and an Elderspell draws in dozens of planeswalkers so that their sparks can be harvested to make him a god-emperor.',
+      'War of the Spark depicts Nicol Bolas\u2019s invasion of Ravnica. Through the Planar Bridge he brings the Eternals of Amonkhet. A beacon calls dozens of planeswalkers to Ravnica, the Immortal Sun keeps them from leaving, and the Elderspell harvests their sparks to make him a god-emperor.',
       'Planeswalkers and guilds unite against him. Gideon Jura dies protecting Liliana Vess, who turns on Bolas; Bolas is defeated and imprisoned. Every booster contained a planeswalker card, representing the many walkers caught in the war. The novels War of the Spark: Ravnica and War of the Spark: Forsaken tell the story.',
     ],
     setting: 'All of Ravnica becomes the battlefield, from the Tenth District to the guildhalls.',
@@ -196,7 +196,7 @@ export default [
     factions: { eternals: 'Bolas\u2019s Dreadhorde', gatewatch: 'leads the defense', ...Object.fromEntries(['azorius', 'boros', 'dimir', 'golgari', 'gruul', 'izzet', 'orzhov', 'rakdos', 'selesnya', 'simic'].map((g) => [g, 'defends Ravnica'])) },
     locations: ['tenth-district'],
     events: [
-      { id: 'invasion-of-ravnica', name: 'The invasion of Ravnica', text: 'Bolas opens the Planar Bridge and the Eternals march through Ravnica, while the Elderspell traps planeswalkers on the plane.', characters: ['nicol-bolas'], locations: ['tenth-district'] },
+      { id: 'invasion-of-ravnica', name: 'The invasion of Ravnica', text: 'Bolas opens the Planar Bridge and the Eternals march through Ravnica, while the Immortal Sun traps planeswalkers on the plane.', characters: ['nicol-bolas'], locations: ['tenth-district'] },
       { id: 'death-of-gideon', name: 'The death of Gideon', text: 'Gideon Jura sacrifices himself to save Liliana Vess.', characters: ['gideon-jura', 'liliana-vess'], locations: [] },
       { id: 'defeat-of-bolas', name: 'The defeat of Bolas', text: 'The planeswalkers and guilds defeat Bolas, who is imprisoned.', characters: ['nicol-bolas', 'ugin'], locations: [] },
     ],
