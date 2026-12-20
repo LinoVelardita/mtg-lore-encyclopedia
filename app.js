@@ -58,6 +58,16 @@ async function getJSON(url, onProgress) {
   return JSON.parse(new TextDecoder().decode(buf));
 }
 
+const PLANES = new Map();
+async function loadPlane(id) {
+  if (!PLANES.has(id)) {
+    const d = await getJSON(data(`planes/${encodeURIComponent(id)}.json`));
+    d.src = new Map((d.sources ?? []).map((x) => [x.id, x]));
+    PLANES.set(id, d);
+  }
+  return PLANES.get(id);
+}
+
 async function loadSet(code) {
   if (SETS.has(code)) return SETS.get(code);
   const info = setInfo(code);
@@ -166,6 +176,19 @@ function setAccent(color) { root.style.setProperty('--pc', color || '#c4a35c'); 
 // Seeded random numbers, so the star field is the same on every visit.
 function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
 
+// The set whose symbol stands for a plane on the map: one of the sets set
+// there (first plane listed, else any), drawn at random once per page load.
+const PLANE_SYM = new Map();
+function planeSymbol(p) {
+  if (!PLANE_SYM.has(p.id)) {
+    const drawn = (list) => (list.some((s) => s.icon) ? list.filter((s) => s.icon) : list);
+    let pool = drawn(INDEX.sets.filter((s) => s.planes[0] === p.id));
+    if (!pool.length) pool = drawn(INDEX.sets.filter((s) => s.planes.includes(p.id)));
+    PLANE_SYM.set(p.id, pool.length ? pool[Math.floor(Math.random() * pool.length)].code : null);
+  }
+  return setInfo(PLANE_SYM.get(p.id)) ?? null;
+}
+
 // ---------------------------------------------------------------- home
 function home() {
   title('');
@@ -180,9 +203,9 @@ function home() {
       <p class="standfirst">${esc(T.heroLede)}</p>
       <p class="facts-line">${esc(T.statsLine(num(t.sets), years[years.length - 1], years[0], num(t.cards), num(INDEX.planes.length)))}</p>
       <p class="hint">${esc(T.choose)}${documented < t.sets ? ` ${esc(T.written(documented, t.sets))}` : ''}</p>
-      <div class="planechips">${INDEX.planes.map((p) => `<a href="#plane-${esc(p.id)}"><i class="dot" style="--c:${esc(p.color)}"></i>${esc(shortPlane(p.name))}</a>`).join('')}</div>
+      <div class="planechips">${INDEX.planes.map((p) => { const s = planeSymbol(p); return `<a href="#plane-${esc(p.id)}">${s ? `<span class="seal" style="--c:${esc(p.color)}">${sym(s.code)}</span>` : `<i class="dot" style="--c:${esc(p.color)}"></i>`}${esc(shortPlane(p.name))}</a>`; }).join('')}</div>
     </div>
-    <svg id="cosmos" role="img" aria-label="${esc(T.mapLabel)}"></svg>
+    <svg id="cosmos" role="group" aria-label="${esc(T.mapLabel)}"></svg>
   </div></section>
   ${coverStrip(INDEX.sets.filter((s) => s.cover).slice(0, 5), T.latest)}
   <section class="band"><div class="wrap">
@@ -212,6 +235,7 @@ function home() {
 }
 
 // The map of the Multiverse: planes in order of their first set, on gilt orbits.
+// Each plane is a seal in its own colour bearing the symbol of one of its sets.
 function drawCosmos(svg) {
   const W = svg.clientWidth || 600;
   const H = Math.round(Math.max(W < 600 ? 240 : 320, W * 0.74));
@@ -226,7 +250,7 @@ function drawCosmos(svg) {
   const pts = planes.map((p, i) => {
     const a = i * 2.39996 - Math.PI / 2;
     const k = Math.sqrt((i + 0.6) / n);
-    return { p, x: cx + Math.cos(a) * rx * k, y: cy + Math.sin(a) * ry * k, rad: 5 + Math.sqrt(p.sets.length) * 3.6 };
+    return { p, s: planeSymbol(p), x: cx + Math.cos(a) * rx * k, y: cy + Math.sin(a) * ry * k, rad: 11 + Math.sqrt(p.sets.length) * 2.5 };
   });
   const rings = [0.42, 0.72, 1].map((k) => `<ellipse cx="${cx}" cy="${cy}" rx="${(rx * k + 16).toFixed(1)}" ry="${(ry * k + 12).toFixed(1)}"/>`).join('');
   const lines = [];
@@ -234,7 +258,7 @@ function drawCosmos(svg) {
     const near = pts.filter((b) => b !== a).sort((u, v) => Math.hypot(u.x - a.x, u.y - a.y) - Math.hypot(v.x - a.x, v.y - a.y)).slice(0, 2);
     for (const b of near) if (a.p.id < b.p.id || !near.includes(a)) lines.push(`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`);
   }
-  // Labels: below the orb, else above, right or left, whichever is free.
+  // Labels: below the seal, else above, right or left, whichever is free.
   const boxes = pts.map((q) => ({ x: q.x - q.rad, y: q.y - q.rad, w: q.rad * 2, h: q.rad * 2 }));
   const hit = (b) => boxes.some((o) => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) || b.x < 2 || b.x + b.w > W - 2 || b.y < 2 || b.y + b.h > H - 2;
   const labels = pts.map((q) => {
@@ -245,22 +269,25 @@ function drawCosmos(svg) {
     boxes.push({ x: pick[0], y: pick[1], w, h });
     return `<text x="${(pick[0] + w / 2).toFixed(1)}" y="${(pick[1] + 12.5).toFixed(1)}" text-anchor="middle">${esc(name)}</text>`;
   });
-  svg.innerHTML = `<g class="stars">${stars}</g><g class="rings">${rings}</g><g class="ley">${lines.join('')}</g>${pts.map((q, i) => `<a href="#plane-${esc(q.p.id)}" aria-label="${esc(q.p.name)}: ${esc(plural(q.p.sets.length, 'set'))}">
-    <circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.rad + 6).toFixed(1)}" fill="${esc(q.p.color)}" opacity=".16"/>
-    <circle class="orb" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.rad.toFixed(1)}" fill="${esc(q.p.color)}"/>
+  const at = (q, r) => `cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r.toFixed(1)}"`;
+  const glyph = (q) => { const g = q.rad * 1.22; return `<use class="glyph" href="#sym-${esc(q.s.code)}" x="${(q.x - g / 2).toFixed(1)}" y="${(q.y - g / 2).toFixed(1)}" width="${g.toFixed(1)}" height="${g.toFixed(1)}"/>`; };
+  svg.innerHTML = `<g class="stars">${stars}</g><g class="rings">${rings}</g><g class="ley">${lines.join('')}</g>${pts.map((q, i) => `<a href="#plane-${esc(q.p.id)}" aria-label="${esc(q.p.name)}: ${esc(plural(q.p.sets.length, 'set'))}" style="--c:${esc(q.p.color)}">${q.s ? `<title>${esc(T.mapSymbol(q.s.name))}</title>` : ''}
+    <g class="node"><circle class="halo" ${at(q, q.rad + 7)}/>${q.s ? `<circle class="seal" ${at(q, q.rad)}/>${glyph(q)}` : `<circle class="orb" ${at(q, q.rad)}/>`}<circle class="focus" ${at(q, q.rad + 4.5)}/></g>
     ${labels[i]}</a>`).join('')}`;
 }
 
 // ---------------------------------------------------------------- plane page
-function plane(id) {
+async function plane(id) {
   const p = planeInfo(id);
   if (!p) return notFound();
+  const P = p.retelling ? await loadPlane(id).catch(() => null) : null;
+  const C = P?.retelling ? citer(P) : null;
   title(shortPlane(p.name));
   setAccent(p.color);
   const sets = p.sets.map(setInfo).filter(Boolean).sort((a, b) => a.released_at.localeCompare(b.released_at));
   const paras = String(p.description ?? '').split(/\n+/).filter(Boolean);
   main.innerHTML = `
-  <section class="phero vault"><div class="orbbg"></div><div class="wrap">
+  <section class="phero vault" data-plane="${esc(p.id)}"><div class="wrap">
     <div class="crumbs"><a href="#home">${esc(T.sets)}</a><span aria-hidden="true">›</span><span>${esc(T.planes)}</span></div>
     <h1>${esc(p.name)}</h1>
     <p class="standfirst">${esc(p.summary)}</p>
@@ -270,13 +297,34 @@ function plane(id) {
   <section class="band"><div class="wrap cols">
     <div class="article">
       <h2>${esc(T.thePlane)}</h2>
-      ${paras.map((t, k) => `<p${k === 0 ? ' class="drop"' : ''}>${esc(t)}</p>`).join('')}
+      ${C ? `${P.retelling.title ? `<p class="rt-title">${esc(P.retelling.title)}</p>` : ''}${rtNote()}${retellingHtml(P.retelling, C, P)}<div class="rt-end"></div><h3 class="srch">${esc(T.sources)}</h3>${C.list()}`
+        : paras.map((t, k) => `<p${k === 0 ? ' class="drop"' : ''}>${esc(t)}</p>`).join('')}
     </div>
-    <aside class="side"><h3>${esc(T.sources)}</h3><p class="note">${esc(T.planeSources)}${sets.map((s) => `<a href="#set-${esc(s.code)}">${esc(s.name)}</a>`).join(', ')}.</p>
+    <aside class="side">${C ? `<div class="inbrief"><h3>${esc(T.inBrief)}</h3>${paras.map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : ''}<h3>${esc(T.sources)}</h3><p class="note">${esc(T.planeSources)}${sets.map((s) => `<a href="#set-${esc(s.code)}">${esc(s.name)}</a>`).join(', ')}.</p>
     <p class="note">${esc(T.notRechecked)}</p></aside>
   </div></section>`;
   const X = T.exp;
   exportRows = ['.latest-row', sets.map((s) => ({ [X.set]: s.name, [X.released]: s.released_at, [X.story]: T.status[s.status], [X.cards]: s.card_count, [X.link]: `#set-${s.code}` }))];
+  planePortrait(p.id);
+}
+
+// A character of the plane, cut out of a card illustration (img/planes, made by
+// scripts/make-cutouts.py). The cut-out itself is decorative; its caption
+// credits the artist and links to the card it comes from. A plane without an
+// entry in the manifest, or an image that fails to load, shows no figure.
+let PORTRAITS = null;
+function planePortrait(id) {
+  PORTRAITS ??= fetch('img/planes/manifest.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  PORTRAITS.then((all) => {
+    const e = all?.[id];
+    const hero = main.querySelector('.phero[data-plane]');
+    if (!e?.card || !e.set || !hero || hero.dataset.plane !== id || hero.querySelector('.pfig')) return;
+    const card = (LANG === 'it' && e.card_it) || e.card;
+    const link = `<a href="${cardHash(`${esc(e.set)}-${esc(e.collector_number)}`)}">${esc(card)}</a>`;
+    hero.insertAdjacentHTML('beforeend', `<figure class="pfig" data-drop><img src="img/planes/${esc(e.image ?? `${id}.webp`)}" alt=""${e.width ? ` width="${+e.width}" height="${+e.height}" style="--nh:${+e.height}"` : ''} decoding="async"><figcaption>${T.cutoutCredit(esc(e.artist ?? T.unknownArtist), link)}</figcaption></figure>`);
+    const fig = hero.querySelector('.pfig'), img = fig.querySelector('img');
+    if (img.complete) fig.classList.add('in'); else img.addEventListener('load', () => fig.classList.add('in'));
+  });
 }
 
 // ---------------------------------------------------------------- sources
@@ -314,6 +362,62 @@ function bindSectionLinks() {
   for (const b of main.querySelectorAll('[data-go]')) b.onclick = () => document.getElementById(b.dataset.go)?.scrollIntoView({ behavior: 'smooth' });
 }
 
+// ---------------------------------------------------------------- retellings
+// A retelling is the documented story told for reading, written for the
+// encyclopedia from the cited sources. Blocks: headings, paragraphs (plain text,
+// card references, citations) and flavor-text quotes. Cards named at the end of a
+// paragraph are shown beside it as small plates; cards named inside a sentence are links.
+function retellingHtml(rt, C, doc, { drop = true, headings = 'h3', omit = null } = {}) {
+  if (!rt?.blocks?.length) return '';
+  let first = drop;
+  const plate = (id, text, image) => {
+    const c = doc?.cardById?.get(id) ?? (image ? { name: text, image, colors: [] } : null);
+    return `<a class="rt-plate" href="${cardHash(esc(id))}">${c ? cardImg(c, { size: 'small', sizes: '96px' }) : ''}<span class="rt-cap">${esc(text)}</span></a>`;
+  };
+  const para = (b) => {
+    const parts = b.parts;
+    // Trailing card references (only spaces and citations after them) become plates.
+    let cut = parts.length;
+    for (let k = parts.length - 1; k >= 0; k--) {
+      const p = parts[k];
+      if (typeof p === 'string') { if (p.trim()) break; continue; }
+      if (p.card) cut = k;
+    }
+    // Trailing references are shown only as plates; cards named inside the text keep their link
+    // and also get a plate (up to three per paragraph besides the trailing ones).
+    const seen = new Set();
+    const uniq = (arr) => arr.filter((p) => p.card && p.card !== omit && !seen.has(p.card) && seen.add(p.card));
+    const trailing = uniq(parts.slice(cut));
+    const tail = [...trailing, ...uniq(parts.slice(0, cut)).slice(0, Math.max(0, 3 - trailing.length))];
+    const cites = parts.slice(cut).filter((p) => p.cite).flatMap((p) => p.cite);
+    const body = parts.slice(0, cut).map((p) => (typeof p === 'string' ? esc(p) : p.cite ? C.sup(p.cite) : p.card === omit ? `<mark class="cref-self">${esc(p.text)}</mark>` : `<a class="cref" href="${cardHash(esc(p.card))}">${esc(p.text)}</a>`)).join('').trimEnd();
+    const plates = tail.length ? `<div class="rt-plates">${tail.map((p) => plate(p.card, p.text, p.image)).join('')}</div>` : '';
+    const html = `${plates}<p class="rt${first ? ' drop' : ''}">${body}${C.sup(cites)}</p>`;
+    first = false;
+    return html;
+  };
+  return rt.blocks.map((b) => {
+    if (b.type === 'heading') return `<${headings} class="rt-h">${esc(b.text)}</${headings}>`;
+    if (b.type === 'quote') return `<figure class="rt-quote"><blockquote>${flavorHtml(b.text)}</blockquote>${b.card ? `<figcaption><a href="${cardHash(esc(b.card))}">${esc(b.card_name ?? '')}</a></figcaption>` : ''}</figure>`;
+    return para(b);
+  }).join('');
+}
+const rtNote = () => `<p class="rt-note"><span class="tag rtag">${esc(T.rtTag)}</span>${esc(T.rtNote)} <a href="#about">${esc(T.howWritten)}</a></p>`;
+
+// The paragraphs of a retelling that name a card, each with the chapter it belongs to.
+function retellingExcerpts(rt, cardId) {
+  const out = [];
+  let chapter = null;
+  let prev = null;
+  for (const b of rt?.blocks ?? []) {
+    if (b.type === 'heading') { chapter = b.text; prev = null; continue; }
+    if (b.type === 'quote' && b.card === cardId) { if (prev && !out.some((x) => x.block === prev)) out.push({ chapter, block: prev }); }
+    else if (b.type === 'paragraph' && b.parts.some((p) => p.card === cardId)) out.push({ chapter, block: b });
+    if (b.type === 'paragraph') prev = b;
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- set page
 async function setPage(code, section) {
   const info = setInfo(code);
@@ -345,6 +449,7 @@ async function setPage(code, section) {
       <p class="role">${esc(cap(c.role ?? ''))}.${C.sup(S.sources)}</p>
       ${c.summary ? `<p>${esc(cap(c.summary))}.${C.sup(c.sources)}</p>` : ''}
       ${c.appearances_in_set?.length ? `<p class="apps">${esc(T.appearsOn(plural(c.appearances_in_set.length, 'card')))}</p>${thumbs(doc, others, 5)}` : ''}
+      ${c.retelling ? `<details class="rt-more"><summary>${esc(T.readStoryOf(c.name))}</summary>${retellingHtml(c.retelling, C, doc, { drop: false, headings: 'h4' })}<div class="rt-end"></div></details>` : ''}
     </div></article>`;
   };
   const entry = (e, kind, body) => `<article class="entry"><h3><i class="dot" style="--c:var(--e-${kind})"></i>${esc(cap(e.name))}</h3>${body}${e.appearances_in_set?.length ? `<p class="note" style="margin:0">${esc(T.appearsOn(plural(e.appearances_in_set.length, 'card')))}</p>${thumbs(doc, e.appearances_in_set, 6)}` : ''}</article>`;
@@ -364,9 +469,10 @@ async function setPage(code, section) {
   <section class="band" id="story"><div class="wrap cols">
     <div class="article">
       <h2>${esc(T.secStory)}</h2>
+      ${S.retelling ? `${S.retelling.title ? `<p class="rt-title">${esc(S.retelling.title)}</p>` : ''}${rtNote()}${retellingHtml(S.retelling, C, doc)}<div class="rt-end"></div>` : `
       ${S.status === 'stub' ? `<p class="claim undocumented">${esc(T.stubStory(S.name))}</p>` : S.overview.map((o, k) => `<p class="claim ${esc(o.classification)}${k === 0 && o.classification === 'documented' ? ' drop' : ''}">${esc(o.text)}${C.sup(o.sources)}</p>`).join('')}
       ${S.setting ? `<h3>${esc(T.setting)}</h3><p>${esc(S.setting)}${C.sup(S.sources)}</p>` : ''}
-      ${S.status === 'summary' ? `<p class="note">${esc(T.summaryNote)}</p>` : ''}
+      ${S.status === 'summary' ? `<p class="note">${esc(T.summaryNote)}</p>` : ''}`}
     </div>
     <aside class="side">
       <h3>${esc(T.glance)}</h3>
@@ -380,6 +486,7 @@ async function setPage(code, section) {
         ${itPrints ? `<dt>${esc(T.kItalian)}</dt><dd>${esc(num(S.italian_prints))}</dd>` : ''}
       </dl>
       ${planeLinks ? `<p class="note" style="margin:14px 0 0">${T.continuePlane(planeLinks)}</p>` : ''}
+      ${S.retelling && S.status !== 'stub' ? `<div class="inbrief"><h3>${esc(T.inBrief)}</h3>${S.overview.map((o) => `<p>${esc(o.text)}${C.sup(o.sources)}</p>`).join('')}</div>` : ''}
     </aside>
   </div></section>
   ${chars.length || facs.length ? `<section class="band tint" id="cast"><div class="wrap">
@@ -475,7 +582,7 @@ async function setPage(code, section) {
 
 // ---------------------------------------------------------------- card page
 const TOPIC_ORDER = ['subject', 'character', 'relations', 'faction', 'location', 'event', 'flavor', 'interpretation', 'setting', 'gap'];
-const EDGE = { shared_character: 'var(--e-character)', character_relationship: 'var(--e-rel)', shared_faction: 'var(--e-faction)', shared_location: 'var(--e-location)', shared_event: 'var(--e-event)', story_sequence: 'var(--e-story)' };
+const EDGE = { shared_character: 'var(--e-character)', character_relationship: 'var(--e-rel)', shared_faction: 'var(--e-faction)', shared_location: 'var(--e-location)', shared_event: 'var(--e-event)', story_sequence: 'var(--e-story)', story_context: 'var(--e-ctx)' };
 
 function claimHtml(x, C, drop = false) {
   const tag = T.clsTag[x.cls] ? `<span class="tag" title="${esc(T.clsTitle[x.cls])}">${esc(T.clsTag[x.cls])}</span>` : '';
@@ -521,6 +628,11 @@ async function cardPage(code, id) {
     const xs = claims.filter((x) => x.topic === t);
     return xs.length ? `<h3>${esc(T.topics[t])}</h3>${xs.map((x) => { const h = claimHtml(x, C, first && x.cls === 'documented'); first = false; return h; }).join('')}` : '';
   }).join('');
+  const ex = retellingExcerpts(S.retelling, card.id).slice(0, 3);
+  const storyChar = ex.length ? null : card.entities.filter((e) => e.id.startsWith('character:') && ['depicts', 'context'].includes(e.role)).map((e) => doc.ent.get(e.id)).find((e) => e?.retelling);
+  const excerptHtml = ex.length
+    ? `<div class="excerpts"><h3>${esc(T.inRetelling)} <span class="tag rtag">${esc(T.rtTag)}</span></h3>${ex.map(({ chapter, block }) => `<div class="excerpt">${chapter ? `<span class="chapter">${esc(chapter)}</span>` : ''}${retellingHtml({ blocks: [block] }, C, doc, { drop: false, omit: card.id })}</div>`).join('')}<div class="rt-end"></div><p><a class="more-link" href="#set-${esc(code)}/story">${esc(T.continueReading(S.name))}</a></p></div>`
+    : storyChar ? `<div class="excerpts"><h3>${esc(T.charStory(storyChar.name))} <span class="tag rtag">${esc(T.rtTag)}</span></h3>${retellingHtml({ blocks: storyChar.retelling.blocks.filter((b) => b.type === 'paragraph').slice(0, 2) }, C, doc, { drop: false, omit: card.id })}<div class="rt-end"></div><p><a class="more-link" href="#set-${esc(code)}/cast">${esc(T.readStoryOf(storyChar.name))}</a></p></div>` : '';
   const rel = card.related;
   const relHtml = rel.length ? `
     <div class="constellation" id="graph" aria-hidden="true"></div>
@@ -561,6 +673,7 @@ async function cardPage(code, id) {
   <section class="band"><div class="wrap cols">
     <div class="article lore">
       <h2>${esc(T.story)}</h2>
+      ${excerptHtml}
       <div class="legend" role="note"><span><b>${esc(T.legendDoc)}</b>${esc(T.legendDocText)}</span><span class="claim inferred"><span class="tag">${esc(T.clsTag.inferred)}</span>${esc(T.legendInf)}</span><span class="claim undocumented">${esc(T.legendUndoc)}</span><a href="#about">${esc(T.howWritten)}</a></div>
       ${lore}
     </div>
@@ -690,8 +803,11 @@ async function about() {
         <span class="claim undocumented">${esc(T.aUndoc)}</span>
       </div>
       <p>${esc(T.ringText[0])}<span class="evi" role="img" aria-label="${esc(T.ring)}"></span>${esc(T.ringText[1])}</p>
+      <h2>${esc(T.aRetellings)}</h2>
+      <p>${esc(T.aRetellingsText)}</p>
       <h2>${esc(T.aRelated)}</h2>
       <p>${esc(T.aRelatedText)}</p>
+      <p>${esc(T.aContextText)}</p>
       <h2>${esc(T.aFrom)}</h2>
       <p>${T.aFrom1}</p>
       <p>${esc(T.aFrom2)}</p>
@@ -810,7 +926,7 @@ async function route(top = true) {
     let m;
     if (!h || h === 'home') home();
     else if (h === 'about') await about();
-    else if ((m = h.match(/^plane-([a-z0-9-]+)$/))) plane(m[1]);
+    else if ((m = h.match(/^plane-([a-z0-9-]+)$/))) await plane(m[1]);
     else if ((m = h.match(/^set-([a-z0-9]+)(?:\/([a-z]+))?$/))) await setPage(m[1], m[2]);
     else if ((m = h.match(/^card-([a-z0-9]+)-([a-z0-9-]+)$/))) await cardPage(m[1], `${m[1]}-${m[2]}`);
     else notFound();
